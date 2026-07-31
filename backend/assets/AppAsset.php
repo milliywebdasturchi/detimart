@@ -1,22 +1,15 @@
 <?php
 
-/**
- * @link https://www.yiiframework.com/
- * @copyright Copyright (c) 2008 Yii Software LLC
- * @license https://www.yiiframework.com/license/
- */
-
 declare(strict_types=1);
 
 namespace backend\assets;
 
-use common\assets\ColorModeAsset;
-use yii\bootstrap5\BootstrapAsset;
 use yii\web\AssetBundle;
-use yii\web\YiiAsset;
 
 /**
- * Main backend application asset bundle.
+ * Small overrides on top of {@see AdminLteAsset} (Yii2 widget helper classes: grid sorting
+ * icons, form hints, error pages). The color-mode toggle is AdminLTE's own — the shared
+ * frontend/backend {@see \common\assets\ColorModeAsset} is not used here.
  */
 class AppAsset extends AssetBundle
 {
@@ -26,8 +19,6 @@ class AppAsset extends AssetBundle
         'css/site.css',
     ];
     public $depends = [
-        YiiAsset::class,
-        BootstrapAsset::class,
-        ColorModeAsset::class,
+        AdminLteAsset::class,
     ];
 }

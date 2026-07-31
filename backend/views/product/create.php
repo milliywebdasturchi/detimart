@@ -9,22 +9,22 @@ declare(strict_types=1);
 /** @var int[] $selectedCategoryIds */
 /** @var string[] $imagePaths */
 
-use yii\helpers\Html;
-
 $this->title = 'Yangi mahsulot';
 $this->params['breadcrumbs'][] = ['label' => 'Mahsulotlar', 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="product-create">
 
-    <h1><?= Html::encode($this->title) ?></h1>
-
-    <?= $this->render('_form', [
-        'model' => $model,
-        'categories' => $categories,
-        'brands' => $brands,
-        'selectedCategoryIds' => $selectedCategoryIds,
-        'imagePaths' => $imagePaths,
-    ]) ?>
+    <div class="card">
+        <div class="card-body">
+            <?= $this->render('_form', [
+                'model' => $model,
+                'categories' => $categories,
+                'brands' => $brands,
+                'selectedCategoryIds' => $selectedCategoryIds,
+                'imagePaths' => $imagePaths,
+            ]) ?>
+        </div>
+    </div>
 
 </div>

@@ -16,19 +16,21 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="attribute-value-create">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+    <div class="card">
+        <div class="card-body">
+            <?php $form = ActiveForm::begin(); ?>
 
-    <?php $form = ActiveForm::begin(); ?>
+            <?= $form->field($model, 'value')->textInput(['maxlength' => true, 'autofocus' => true]) ?>
+            <?= $form->field($model, 'slug')->textInput(['maxlength' => true, 'placeholder' => 'bo\'sh qoldirilsa qiymatdan avtomatik yaratiladi']) ?>
+            <?= $form->field($model, 'sort_order')->textInput(['type' => 'number']) ?>
 
-    <?= $form->field($model, 'value')->textInput(['maxlength' => true, 'autofocus' => true]) ?>
-    <?= $form->field($model, 'slug')->textInput(['maxlength' => true, 'placeholder' => 'bo\'sh qoldirilsa qiymatdan avtomatik yaratiladi']) ?>
-    <?= $form->field($model, 'sort_order')->textInput(['type' => 'number']) ?>
+            <div class="form-group mt-3">
+                <?= Html::submitButton('Saqlash', ['class' => 'btn btn-primary']) ?>
+                <?= Html::a('Bekor qilish', ['index'], ['class' => 'btn btn-outline-secondary']) ?>
+            </div>
 
-    <div class="form-group mt-3">
-        <?= Html::submitButton('Saqlash', ['class' => 'btn btn-primary']) ?>
-        <?= Html::a('Bekor qilish', ['index'], ['class' => 'btn btn-outline-secondary']) ?>
+            <?php ActiveForm::end(); ?>
+        </div>
     </div>
-
-    <?php ActiveForm::end(); ?>
 
 </div>

@@ -34,6 +34,13 @@ abstract class Repository implements RepositoryInterface
         return $class::find()->all();
     }
 
+    public function count(): int
+    {
+        $class = $this->modelClass();
+
+        return (int) $class::find()->count();
+    }
+
     public function save(ActiveRecordInterface $model): bool
     {
         return $model->save();

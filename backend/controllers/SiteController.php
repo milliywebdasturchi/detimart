@@ -5,6 +5,9 @@ declare(strict_types=1);
 namespace backend\controllers;
 
 use common\models\LoginForm;
+use common\repositories\BrandRepository;
+use common\repositories\CategoryRepository;
+use common\repositories\ProductRepository;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
@@ -16,6 +19,17 @@ use yii\web\Response;
  */
 class SiteController extends Controller
 {
+    public function __construct(
+        $id,
+        $module,
+        private readonly ProductRepository $productRepository,
+        private readonly CategoryRepository $categoryRepository,
+        private readonly BrandRepository $brandRepository,
+        $config = [],
+    ) {
+        parent::__construct($id, $module, $config);
+    }
+
     /**
      * {@inheritdoc}
      */
@@ -64,7 +78,11 @@ class SiteController extends Controller
      */
     public function actionIndex(): string
     {
-        return $this->render('index');
+        return $this->render('index', [
+            'productCount' => $this->productRepository->count(),
+            'categoryCount' => $this->categoryRepository->count(),
+            'brandCount' => $this->brandRepository->count(),
+        ]);
     }
 
     /**

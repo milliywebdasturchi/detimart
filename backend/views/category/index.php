@@ -50,31 +50,33 @@ $renderRows = function (array $byParent, int $parentId, int $depth) use (&$rende
 ?>
 <div class="category-index">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+    <div class="mb-3">
+        <?= Html::a('<i class="bi bi-plus-lg me-1"></i>Yangi kategoriya', ['create'], ['class' => 'btn btn-success', 'encode' => false]) ?>
+    </div>
 
-    <p>
-        <?= Html::a('Yangi kategoriya', ['create'], ['class' => 'btn btn-success']) ?>
-    </p>
-
-    <table class="table table-striped">
-        <thead>
-        <tr>
-            <th>Nomi</th>
-            <th>Slug</th>
-            <th>Tartib</th>
-            <th>Holati</th>
-            <th class="text-end">Amallar</th>
-        </tr>
-        </thead>
-        <tbody>
-        <?php if ($categories === []): ?>
-            <tr>
-                <td colspan="5" class="text-center text-body-secondary">Kategoriyalar mavjud emas.</td>
-            </tr>
-        <?php else: ?>
-            <?php $renderRows($byParent, 0, 0); ?>
-        <?php endif; ?>
-        </tbody>
-    </table>
+    <div class="card">
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover mb-0">
+                <thead>
+                <tr>
+                    <th>Nomi</th>
+                    <th>Slug</th>
+                    <th>Tartib</th>
+                    <th>Holati</th>
+                    <th class="text-end">Amallar</th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php if ($categories === []): ?>
+                    <tr>
+                        <td colspan="5" class="text-center text-body-secondary">Kategoriyalar mavjud emas.</td>
+                    </tr>
+                <?php else: ?>
+                    <?php $renderRows($byParent, 0, 0); ?>
+                <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
 </div>

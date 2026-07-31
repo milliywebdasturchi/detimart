@@ -8,8 +8,6 @@ declare(strict_types=1);
 /** @var common\models\Attribute[] $attributes */
 /** @var int[] $selectedValueIds */
 
-use yii\helpers\Html;
-
 $this->title = 'Yangi variant: ' . $product->name;
 $this->params['breadcrumbs'][] = ['label' => 'Mahsulotlar', 'url' => ['/product/index']];
 $this->params['breadcrumbs'][] = ['label' => $product->name, 'url' => ['/product/update', 'id' => $product->id]];
@@ -17,13 +15,15 @@ $this->params['breadcrumbs'][] = 'Yangi variant';
 ?>
 <div class="product-variant-create">
 
-    <h1><?= Html::encode($this->title) ?></h1>
-
-    <?= $this->render('_form', [
-        'model' => $model,
-        'product' => $product,
-        'attributes' => $attributes,
-        'selectedValueIds' => $selectedValueIds,
-    ]) ?>
+    <div class="card">
+        <div class="card-body">
+            <?= $this->render('_form', [
+                'model' => $model,
+                'product' => $product,
+                'attributes' => $attributes,
+                'selectedValueIds' => $selectedValueIds,
+            ]) ?>
+        </div>
+    </div>
 
 </div>

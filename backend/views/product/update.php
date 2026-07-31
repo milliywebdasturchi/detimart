@@ -19,69 +19,76 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="product-update">
 
-    <h1><?= Html::encode($this->title) ?></h1>
+    <div class="card mb-4">
+        <div class="card-body">
+            <?= $this->render('_form', [
+                'model' => $model,
+                'categories' => $categories,
+                'brands' => $brands,
+                'selectedCategoryIds' => $selectedCategoryIds,
+                'imagePaths' => $imagePaths,
+            ]) ?>
+        </div>
+    </div>
 
-    <?= $this->render('_form', [
-        'model' => $model,
-        'categories' => $categories,
-        'brands' => $brands,
-        'selectedCategoryIds' => $selectedCategoryIds,
-        'imagePaths' => $imagePaths,
-    ]) ?>
-
-    <hr class="my-4">
-
-    <h3>Variantlar</h3>
-    <p>
-        <?= Html::a('Variant qo\'shish', ['/product-variant/create', 'productId' => $model->id], ['class' => 'btn btn-success btn-sm']) ?>
-    </p>
-
-    <table class="table table-striped">
-        <thead>
-        <tr>
-            <th>SKU</th>
-            <th>Xususiyatlar</th>
-            <th>Narx</th>
-            <th>Ombor</th>
-            <th>Holati</th>
-            <th class="text-end">Amallar</th>
-        </tr>
-        </thead>
-        <tbody>
-        <?php if ($variants === []): ?>
-            <tr>
-                <td colspan="6" class="text-center text-body-secondary">Variantlar mavjud emas.</td>
-            </tr>
-        <?php else: ?>
-            <?php foreach ($variants as $variant): ?>
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3 class="card-title mb-0">Variantlar</h3>
+            <?= Html::a(
+                '<i class="bi bi-plus-lg me-1"></i>Variant qo\'shish',
+                ['/product-variant/create', 'productId' => $model->id],
+                ['class' => 'btn btn-success btn-sm', 'encode' => false],
+            ) ?>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover mb-0">
+                <thead>
                 <tr>
-                    <td><?= Html::encode($variant->sku ?? '—') ?></td>
-                    <td>
-                        <?php foreach ($variant->attributeValues as $value): ?>
-                            <span class="badge text-bg-light border"><?= Html::encode($value->value) ?></span>
-                        <?php endforeach; ?>
-                    </td>
-                    <td><?= Html::encode($variant->price) ?></td>
-                    <td><?= $variant->stock_quantity ?></td>
-                    <td>
-                        <?= $variant->status === ProductVariant::STATUS_ACTIVE
-                            ? '<span class="badge text-bg-success">Faol</span>'
-                            : '<span class="badge text-bg-secondary">Nofaol</span>' ?>
-                    </td>
-                    <td class="text-end">
-                        <?= Html::a('Tahrirlash', ['/product-variant/update', 'id' => $variant->id], ['class' => 'btn btn-sm btn-outline-primary']) ?>
-                        <?= Html::a('O\'chirish', ['/product-variant/delete', 'id' => $variant->id], [
-                            'class' => 'btn btn-sm btn-outline-danger',
-                            'data' => [
-                                'method' => 'post',
-                                'confirm' => 'Ushbu variantni o\'chirishga ishonchingiz komilmi?',
-                            ],
-                        ]) ?>
-                    </td>
+                    <th>SKU</th>
+                    <th>Xususiyatlar</th>
+                    <th>Narx</th>
+                    <th>Ombor</th>
+                    <th>Holati</th>
+                    <th class="text-end">Amallar</th>
                 </tr>
-            <?php endforeach; ?>
-        <?php endif; ?>
-        </tbody>
-    </table>
+                </thead>
+                <tbody>
+                <?php if ($variants === []): ?>
+                    <tr>
+                        <td colspan="6" class="text-center text-body-secondary">Variantlar mavjud emas.</td>
+                    </tr>
+                <?php else: ?>
+                    <?php foreach ($variants as $variant): ?>
+                        <tr>
+                            <td><?= Html::encode($variant->sku ?? '—') ?></td>
+                            <td>
+                                <?php foreach ($variant->attributeValues as $value): ?>
+                                    <span class="badge text-bg-light border"><?= Html::encode($value->value) ?></span>
+                                <?php endforeach; ?>
+                            </td>
+                            <td><?= Html::encode($variant->price) ?></td>
+                            <td><?= $variant->stock_quantity ?></td>
+                            <td>
+                                <?= $variant->status === ProductVariant::STATUS_ACTIVE
+                                    ? '<span class="badge text-bg-success">Faol</span>'
+                                    : '<span class="badge text-bg-secondary">Nofaol</span>' ?>
+                            </td>
+                            <td class="text-end">
+                                <?= Html::a('Tahrirlash', ['/product-variant/update', 'id' => $variant->id], ['class' => 'btn btn-sm btn-outline-primary']) ?>
+                                <?= Html::a('O\'chirish', ['/product-variant/delete', 'id' => $variant->id], [
+                                    'class' => 'btn btn-sm btn-outline-danger',
+                                    'data' => [
+                                        'method' => 'post',
+                                        'confirm' => 'Ushbu variantni o\'chirishga ishonchingiz komilmi?',
+                                    ],
+                                ]) ?>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
 
 </div>

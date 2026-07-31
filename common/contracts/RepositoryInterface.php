@@ -15,6 +15,8 @@ interface RepositoryInterface
      */
     public function findAll(): array;
 
+    public function count(): int;
+
     public function save(ActiveRecordInterface $model): bool;
 
     public function delete(ActiveRecordInterface $model): bool;

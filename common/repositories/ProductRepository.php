@@ -50,4 +50,60 @@ final class ProductRepository extends Repository
 
         return $query->exists();
     }
+
+    /**
+     * @return Product[]
+     */
+    public function findLatestActive(int $limit): array
+    {
+        return Product::find()
+            ->where(['status' => Product::STATUS_ACTIVE])
+            ->with(['brand', 'images', 'variants'])
+            ->orderBy(['id' => SORT_DESC])
+            ->limit($limit)
+            ->all();
+    }
+
+    /**
+     * @return Product[]
+     */
+    public function findActiveByCategory(int $categoryId, int $limit, int $offset = 0): array
+    {
+        return Product::find()
+            ->innerJoin('{{%product_category}}', '{{%product_category}}.product_id = {{%product}}.id')
+            ->where([
+                '{{%product_category}}.category_id' => $categoryId,
+                '{{%product}}.status' => Product::STATUS_ACTIVE,
+            ])
+            ->with(['brand', 'images', 'variants'])
+            ->orderBy(['{{%product}}.id' => SORT_DESC])
+            ->limit($limit)
+            ->offset($offset)
+            ->all();
+    }
+
+    public function countActiveByCategory(int $categoryId): int
+    {
+        return (int) Product::find()
+            ->innerJoin('{{%product_category}}', '{{%product_category}}.product_id = {{%product}}.id')
+            ->where([
+                '{{%product_category}}.category_id' => $categoryId,
+                '{{%product}}.status' => Product::STATUS_ACTIVE,
+            ])
+            ->count();
+    }
+
+    /**
+     * @return Product[]
+     */
+    public function search(string $term, int $limit = 24): array
+    {
+        return Product::find()
+            ->where(['status' => Product::STATUS_ACTIVE])
+            ->andWhere(['like', 'name', $term])
+            ->with(['brand', 'images', 'variants'])
+            ->orderBy(['id' => SORT_DESC])
+            ->limit($limit)
+            ->all();
+    }
 }

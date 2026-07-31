@@ -4,10 +4,11 @@ declare(strict_types=1);
 
 /** @var yii\web\View $this */
 
+use common\models\User;
 use common\repositories\CartRepository;
-use yii\bootstrap5\Nav;
-use yii\bootstrap5\NavBar;
+use common\repositories\CategoryRepository;
 use yii\helpers\Html;
+use yii\helpers\Url;
 
 $cartRepository = Yii::$container->get(CartRepository::class);
 if (Yii::$app->user->isGuest) {
@@ -16,64 +17,95 @@ if (Yii::$app->user->isGuest) {
 } else {
     $cart = $cartRepository->findByUser((int) Yii::$app->user->id);
 }
-$cartItemCount = $cart !== null ? count($cart->items) : 0;
 
-$items = [
-    [
-        'label' => 'Home',
-        'url' => ['/site/index'],
-    ],
-    [
-        'label' => 'About',
-        'url' => ['/site/about'],
-    ],
-    [
-        'label' => 'Contact',
-        'url' => ['/site/contact'],
-    ],
-    [
-        'label' => 'Savat (' . $cartItemCount . ')',
-        'url' => ['/cart/index'],
-    ],
-    [
-        'label' => 'Login',
-        'url' => ['/auth/request-code'],
-        'visible' => Yii::$app->user->isGuest,
-    ],
-    [
-        'label' => 'Logout (' . Html::encode(Yii::$app->user->identity?->username) . ')',
-        'url' => ['/site/logout'],
-        'linkOptions' => [
-            'data-method' => 'post',
-            'class' => 'logout',
-        ],
-        'visible' => !Yii::$app->user->isGuest,
-    ],
-];
+$cartItemCount = 0;
+$cartTotal = 0.0;
+if ($cart !== null) {
+    foreach ($cart->items as $item) {
+        $cartItemCount += $item->quantity;
+        $cartTotal += $item->getLineTotal();
+    }
+}
 
+$categoryRepository = Yii::$container->get(CategoryRepository::class);
+$rootCategories = $categoryRepository->findActiveRoots();
+
+$identity = Yii::$app->user->identity;
+$accountLabel = $identity instanceof User ? ($identity->phone ?? $identity->username) : null;
 ?>
-<header id="header">
-    <?php NavBar::begin(
-        [
-            'brandLabel' => Yii::$app->name,
-            'brandUrl' => Yii::$app->homeUrl,
-            'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark fixed-top']
-        ],
-    ) ?>
-    <?= Nav::widget(
-        [
-            'options' => ['class' => 'navbar-nav me-auto'],
-            'encodeLabels' => false,
-            'items' => $items,
-        ],
-    ) ?>
-    <?= Html::button(
-        '&#127769;',
-        [
-            'id' => 'theme-toggle',
-            'class' => 'btn btn-link nav-link fs-5',
-            'aria-label' => 'Switch to dark mode',
-        ],
-    ) ?>
-    <?php NavBar::end() ?>
+<div class="shop-topbar py-1 d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center">
+        <span>Bolalar kiyim-kechagi va parfyumeriyasi — DETIMART.UZ</span>
+        <div class="d-flex gap-3">
+            <?= Html::a('<i class="bi bi-bag me-1"></i>Savat', ['/cart/index'], ['encode' => false]) ?>
+            <?php if (Yii::$app->user->isGuest): ?>
+                <?= Html::a('<i class="bi bi-person me-1"></i>Kirish', ['/auth/request-code'], ['encode' => false]) ?>
+            <?php else: ?>
+                <span><i class="bi bi-person-check me-1"></i><?= Html::encode($accountLabel) ?></span>
+                <?= Html::a('<i class="bi bi-receipt me-1"></i>Buyurtmalarim', ['/order/index'], ['encode' => false]) ?>
+                <?= Html::a('<i class="bi bi-box-arrow-right me-1"></i>Chiqish', ['/site/logout'], [
+                    'encode' => false,
+                    'data' => ['method' => 'post'],
+                ]) ?>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
+
+<header class="shop-header">
+    <div class="container d-flex align-items-center gap-3 flex-wrap">
+        <a class="shop-logo" href="<?= Url::to(['/site/index']) ?>">
+            DETI<span>MART</span>
+            <small>BOLALAR DO'KONI</small>
+        </a>
+
+        <form class="shop-search flex-grow-1" method="get" action="<?= Url::to(['/site/search']) ?>">
+            <div class="input-group">
+                <input
+                    type="text"
+                    name="q"
+                    class="form-control"
+                    placeholder="Mahsulot qidirish..."
+                    value="<?= Html::encode(Yii::$app->request->get('q', '')) ?>"
+                >
+                <button class="btn" type="submit" aria-label="Qidirish">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </form>
+
+        <a class="shop-cart-summary" href="<?= Url::to(['/cart/index']) ?>">
+            <i class="bi bi-bag"></i>
+            <div>
+                <div class="cart-count">SAVAT (<?= $cartItemCount ?>)</div>
+                <div class="cart-total"><?= Html::encode(number_format($cartTotal, 0, '.', ' ')) ?> so'm</div>
+            </div>
+        </a>
+    </div>
 </header>
+
+<nav class="shop-category-nav navbar navbar-expand-lg p-0">
+    <div class="container">
+        <button
+            class="navbar-toggler text-white border-white my-2"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#shopCategoryNav"
+            aria-label="Kategoriyalarni ko'rsatish"
+        >
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="shopCategoryNav">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <?= Html::a('Bosh sahifa', ['/site/index'], ['class' => 'nav-link']) ?>
+                </li>
+                <?php foreach ($rootCategories as $category): ?>
+                    <li class="nav-item">
+                        <?= Html::a(Html::encode($category->name), ['/category/view', 'slug' => $category->slug], ['class' => 'nav-link']) ?>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    </div>
+</nav>

@@ -66,8 +66,14 @@ $items = $cart->items;
             </tbody>
         </table>
 
-        <div class="text-end fw-bold fs-5">
-            Jami: <?= Html::encode(number_format($total, 2, '.', ' ')) ?> so'm
+        <div class="text-end mb-3">
+            <span class="fw-bold fs-5">Jami: <?= Html::encode(number_format($total, 2, '.', ' ')) ?> so'm</span>
+        </div>
+        <div class="text-end">
+            <?= Html::a('Buyurtma berish', ['/checkout/index'], [
+                'class' => 'btn btn-lg',
+                'style' => 'background:var(--dm-pink);color:#fff;',
+            ]) ?>
         </div>
     <?php endif; ?>
 

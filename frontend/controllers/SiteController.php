@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace frontend\controllers;
 
 use common\models\LoginForm;
+use common\repositories\CategoryRepository;
+use common\repositories\ProductRepository;
 use frontend\models\ContactForm;
 use frontend\models\PasswordResetRequestForm;
 use frontend\models\ResendVerificationEmailForm;
@@ -31,6 +33,8 @@ class SiteController extends Controller
         $id,
         $module,
         private readonly MailerInterface $mailer,
+        private readonly ProductRepository $productRepository,
+        private readonly CategoryRepository $categoryRepository,
         $config = [],
     ) {
         parent::__construct($id, $module, $config);
@@ -90,7 +94,34 @@ class SiteController extends Controller
      */
     public function actionIndex(): string
     {
-        return $this->render('index');
+        $categorySections = [];
+
+        foreach ($this->categoryRepository->findActiveRoots() as $category) {
+            $products = $this->productRepository->findActiveByCategory((int) $category->id, 8);
+
+            if ($products !== []) {
+                $categorySections[] = ['category' => $category, 'products' => $products];
+            }
+        }
+
+        return $this->render('index', [
+            'latestProducts' => $this->productRepository->findLatestActive(8),
+            'categorySections' => $categorySections,
+        ]);
+    }
+
+    /**
+     * Simple product search by name.
+     */
+    public function actionSearch(): string
+    {
+        $query = trim((string) Yii::$app->request->get('q', ''));
+        $products = $query === '' ? [] : $this->productRepository->search($query);
+
+        return $this->render('search', [
+            'query' => $query,
+            'products' => $products,
+        ]);
     }
 
     /**

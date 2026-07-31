@@ -23,6 +23,7 @@ return [
             'identityClass' => \common\models\User::class,
             'enableAutoLogin' => true,
             'identityCookie' => ['name' => '_identity-frontend', 'httpOnly' => true],
+            'loginUrl' => ['/auth/request-code'],
         ],
         'session' => [
             // this is the name of the session cookie used for login on the frontend

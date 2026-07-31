@@ -33,6 +33,19 @@ final class CategoryRepository extends Repository
     }
 
     /**
+     * Top-level, storefront-visible categories.
+     *
+     * @return Category[]
+     */
+    public function findActiveRoots(): array
+    {
+        return Category::find()
+            ->where(['parent_id' => null, 'status' => Category::STATUS_ACTIVE])
+            ->orderBy(['sort_order' => SORT_ASC, 'id' => SORT_ASC])
+            ->all();
+    }
+
+    /**
      * The full tree, flat and ordered so that every node appears after its parent.
      *
      * @return Category[]

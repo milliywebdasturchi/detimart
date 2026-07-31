@@ -86,4 +86,29 @@ class Product extends ActiveRecord
     {
         return $this->hasMany(ProductImage::class, ['product_id' => 'id'])->orderBy(['sort_order' => SORT_ASC]);
     }
+
+    /**
+     * The cheapest active variant's price, or null when there are no active variants.
+     */
+    public function getMinPrice(): ?string
+    {
+        $prices = [];
+
+        foreach ($this->variants as $variant) {
+            if ($variant->status === ProductVariant::STATUS_ACTIVE) {
+                $prices[] = $variant->price;
+            }
+        }
+
+        if ($prices === []) {
+            return null;
+        }
+
+        return (string) min($prices);
+    }
+
+    public function getMainImage(): ?string
+    {
+        return $this->images[0]->path ?? null;
+    }
 }

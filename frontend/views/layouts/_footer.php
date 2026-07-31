@@ -4,38 +4,59 @@ declare(strict_types=1);
 
 /** @var yii\web\View $this */
 
+use common\repositories\CategoryRepository;
 use yii\helpers\Html;
 
+$categoryRepository = Yii::$container->get(CategoryRepository::class);
+$rootCategories = $categoryRepository->findActiveRoots();
 ?>
-<footer id="footer" class="mt-auto py-3 bg-body-tertiary">
+<footer class="shop-footer mt-auto pt-5">
     <div class="container">
-        <div class="row text-body-secondary">
-            <div class="col-md-6 text-center text-md-start">&copy; <?= Html::encode(Yii::$app->name) ?> <?= date('Y') ?></div>
-            <div class="col-md-6 text-center text-md-end">
-                <a href="https://www.yiiframework.com/" rel="external" class="text-body-secondary text-decoration-none">
-                    <?= Yii::t(
-                        'yii',
-                        'Powered by {yii}',
-                        ['yii' => ''],
-                    ) ?>
-                    <?= Html::img(
-                        '@web/images/yii3_full_for_light.svg',
-                        [
-                            'alt' => 'Yii Framework',
-                            'class' => 'align-text-bottom footer-logo-light',
-                            'height' => '28',
-                        ],
-                    ) ?>
-                    <?= Html::img(
-                        '@web/images/yii3_full_for_dark.svg',
-                        [
-                            'alt' => 'Yii Framework',
-                            'class' => 'align-text-bottom footer-logo-dark',
-                            'height' => '28',
-                        ],
-                    ) ?>
-                </a>
+        <div class="row g-4">
+            <div class="col-6 col-md-3">
+                <h6>Aloqa</h6>
+                <p class="small mb-2"><i class="bi bi-geo-alt me-2"></i>Toshkent sh., O'zbekiston</p>
+                <p class="small mb-2"><i class="bi bi-telephone me-2"></i>+998 (00) 000-00-00</p>
+                <p class="small mb-0"><i class="bi bi-envelope me-2"></i>info@detimart.uz</p>
             </div>
+            <div class="col-6 col-md-3">
+                <h6>Xarid</h6>
+                <ul class="list-unstyled small">
+                    <?php if ($rootCategories === []): ?>
+                        <li class="text-white-50">Kategoriyalar tez orada</li>
+                    <?php endif; ?>
+                    <?php foreach ($rootCategories as $category): ?>
+                        <li class="mb-2">
+                            <?= Html::a(Html::encode($category->name), ['/category/view', 'slug' => $category->slug]) ?>
+                        </li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+            <div class="col-6 col-md-3">
+                <h6>Hisobim</h6>
+                <ul class="list-unstyled small">
+                    <li class="mb-2"><?= Html::a('Kirish', ['/auth/request-code']) ?></li>
+                    <li class="mb-2"><?= Html::a('Savat', ['/cart/index']) ?></li>
+                    <li class="mb-2"><?= Html::a('Biz haqimizda', ['/site/about']) ?></li>
+                    <li class="mb-2"><?= Html::a('Aloqa', ['/site/contact']) ?></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-3">
+                <h6>Ijtimoiy tarmoqlar</h6>
+                <div class="social-icons mb-4">
+                    <a href="#" aria-label="Telegram"><i class="bi bi-telegram"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                </div>
+                <h6>To'lov usullari</h6>
+                <p class="small mb-0">Click &middot; Payme &middot; Naqd</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="shop-footer-bottom mt-4">
+        <div class="container d-flex flex-wrap justify-content-between gap-2">
+            <span>&copy; <?= date('Y') ?> DETIMART.UZ. Barcha huquqlar himoyalangan.</span>
         </div>
     </div>
 </footer>

@@ -29,6 +29,16 @@ $isActive = static fn (string $route): string => $currentRoute === $route ? ' ac
                     ) ?>
                 </li>
 
+                <li class="nav-header">SAVDO</li>
+
+                <li class="nav-item">
+                    <?= Html::a(
+                        '<i class="nav-icon bi bi-receipt"></i><p>Buyurtmalar</p>',
+                        ['/order/index'],
+                        ['class' => 'nav-link' . $isActive('order'), 'encode' => false],
+                    ) ?>
+                </li>
+
                 <li class="nav-header">KATALOG</li>
 
                 <li class="nav-item">

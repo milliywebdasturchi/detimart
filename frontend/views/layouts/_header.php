@@ -4,9 +4,19 @@ declare(strict_types=1);
 
 /** @var yii\web\View $this */
 
+use common\repositories\CartRepository;
 use yii\bootstrap5\Nav;
 use yii\bootstrap5\NavBar;
 use yii\helpers\Html;
+
+$cartRepository = Yii::$container->get(CartRepository::class);
+if (Yii::$app->user->isGuest) {
+    Yii::$app->session->open();
+    $cart = $cartRepository->findBySession(Yii::$app->session->id);
+} else {
+    $cart = $cartRepository->findByUser((int) Yii::$app->user->id);
+}
+$cartItemCount = $cart !== null ? count($cart->items) : 0;
 
 $items = [
     [
@@ -22,13 +32,12 @@ $items = [
         'url' => ['/site/contact'],
     ],
     [
-        'label' => 'Signup',
-        'url' => ['/site/signup'],
-        'visible' => Yii::$app->user->isGuest,
+        'label' => 'Savat (' . $cartItemCount . ')',
+        'url' => ['/cart/index'],
     ],
     [
         'label' => 'Login',
-        'url' => ['/site/login'],
+        'url' => ['/auth/request-code'],
         'visible' => Yii::$app->user->isGuest,
     ],
     [

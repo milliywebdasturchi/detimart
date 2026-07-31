@@ -14,6 +14,26 @@ $items = [
         'url' => ['/site/index'],
     ],
     [
+        'label' => 'Categories',
+        'url' => ['/category/index'],
+        'visible' => !Yii::$app->user->isGuest,
+    ],
+    [
+        'label' => 'Brands',
+        'url' => ['/brand/index'],
+        'visible' => !Yii::$app->user->isGuest,
+    ],
+    [
+        'label' => 'Products',
+        'url' => ['/product/index'],
+        'visible' => !Yii::$app->user->isGuest,
+    ],
+    [
+        'label' => 'Attributes',
+        'url' => ['/attribute-value/index'],
+        'visible' => !Yii::$app->user->isGuest,
+    ],
+    [
         'label' => 'Login',
         'url' => ['/site/login'],
         'visible' => Yii::$app->user->isGuest,

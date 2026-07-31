@@ -14,11 +14,14 @@ use yii\web\IdentityInterface;
  * User model
  *
  * @property int $id
- * @property string $username
- * @property string $password_hash
+ * @property string|null $phone
+ * @property int|null $phone_verified_at
+ * @property int|null $telegram_id
+ * @property string|null $username
+ * @property string|null $password_hash
  * @property string|null $password_reset_token
  * @property string $verification_token
- * @property string $email
+ * @property string|null $email
  * @property string $auth_key
  * @property int $status
  * @property int $created_at
@@ -56,6 +59,10 @@ class User extends ActiveRecord implements IdentityInterface
         return [
             ['status', 'default', 'value' => self::STATUS_INACTIVE],
             ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_INACTIVE, self::STATUS_DELETED]],
+            ['phone', 'match', 'pattern' => '/^998[0-9]{9}$/'],
+            ['phone', 'unique'],
+            ['telegram_id', 'integer'],
+            ['telegram_id', 'unique'],
         ];
     }
 

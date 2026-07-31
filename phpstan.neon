@@ -11,6 +11,7 @@ parameters:
         - common/contracts
         - common/dto
         - common/events
+        - common/exceptions
         - common/helpers
         - common/jobs
         - common/listeners

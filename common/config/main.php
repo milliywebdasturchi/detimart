@@ -13,6 +13,11 @@ return [
         '@npm'   => '@vendor/npm-asset',
     ],
     'vendorPath' => dirname(dirname(__DIR__)) . '/vendor',
+    'container' => [
+        'singletons' => [
+            \common\contracts\Sms\SmsSenderInterface::class => \common\services\Sms\LogSmsSender::class,
+        ],
+    ],
     'components' => [
         'cache' => [
             'class' => \yii\redis\Cache::class,
@@ -29,6 +34,9 @@ return [
             'class' => \yii\queue\redis\Queue::class,
             'redis' => 'redis',
             'channel' => $params['queue.channel'],
+        ],
+        'authManager' => [
+            'class' => \yii\rbac\DbManager::class,
         ],
     ],
 ];

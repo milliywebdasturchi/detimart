@@ -13,6 +13,7 @@
     <file>common/contracts</file>
     <file>common/dto</file>
     <file>common/events</file>
+    <file>common/exceptions</file>
     <file>common/fixtures</file>
     <file>common/helpers</file>
     <file>common/jobs</file>

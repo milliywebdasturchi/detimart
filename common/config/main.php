@@ -7,6 +7,7 @@ $params = require __DIR__ . '/params.php';
 return [
     'bootstrap' => [
         \common\bootstrap\MailerBootstrap::class,
+        \common\bootstrap\PaymentEventsBootstrap::class,
     ],
     'aliases' => [
         '@bower' => '@vendor/bower-asset',

@@ -29,6 +29,7 @@ use yii\db\ActiveRecord;
  * @property-read User $user
  * @property-read OrderItem[] $items
  * @property-read OrderStatusHistory[] $statusHistory
+ * @property-read Payment[] $payments
  */
 class Order extends ActiveRecord
 {
@@ -156,5 +157,10 @@ class Order extends ActiveRecord
     public function getStatusHistory(): ActiveQuery
     {
         return $this->hasMany(OrderStatusHistory::class, ['order_id' => 'id'])->orderBy(['created_at' => SORT_DESC]);
+    }
+
+    public function getPayments(): ActiveQuery
+    {
+        return $this->hasMany(Payment::class, ['order_id' => 'id'])->orderBy(['id' => SORT_DESC]);
     }
 }

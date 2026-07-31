@@ -12,6 +12,8 @@ $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="order-index">
 
+    <?= $this->render('//layouts/_cabinetNav') ?>
+
     <h1 class="h3 mb-4"><?= Html::encode($this->title) ?></h1>
 
     <?php if ($orders === []): ?>

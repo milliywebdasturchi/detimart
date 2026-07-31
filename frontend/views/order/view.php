@@ -22,9 +22,16 @@ $paymentLabels = [
 ?>
 <div class="order-view">
 
+    <?= $this->render('//layouts/_cabinetNav') ?>
+
     <div class="d-flex justify-content-between align-items-center mb-4">
         <h1 class="h3 mb-0"><?= Html::encode($this->title) ?></h1>
-        <span class="badge fs-6 <?= $order->getStatusBadgeClass() ?>"><?= Html::encode($order->getStatusLabel()) ?></span>
+        <div class="d-flex align-items-center gap-2">
+            <?php if ($order->status === Order::STATUS_PAYMENT_PENDING && $order->payment_method !== Order::PAYMENT_CASH): ?>
+                <?= Html::a('To\'lovni yakunlash', ['/checkout/retry', 'id' => $order->id], ['class' => 'btn btn-sm btn-primary']) ?>
+            <?php endif; ?>
+            <span class="badge fs-6 <?= $order->getStatusBadgeClass() ?>"><?= Html::encode($order->getStatusLabel()) ?></span>
+        </div>
     </div>
 
     <div class="row g-4">

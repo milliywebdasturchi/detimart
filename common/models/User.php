@@ -15,6 +15,7 @@ use yii\web\IdentityInterface;
  *
  * @property int $id
  * @property string|null $phone
+ * @property string|null $full_name
  * @property int|null $phone_verified_at
  * @property int|null $telegram_id
  * @property string|null $username
@@ -61,6 +62,7 @@ class User extends ActiveRecord implements IdentityInterface
             ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_INACTIVE, self::STATUS_DELETED]],
             ['phone', 'match', 'pattern' => '/^998[0-9]{9}$/'],
             ['phone', 'unique'],
+            ['full_name', 'string', 'max' => 255],
             ['telegram_id', 'integer'],
             ['telegram_id', 'unique'],
         ];

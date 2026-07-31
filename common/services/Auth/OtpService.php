@@ -51,7 +51,7 @@ final class OtpService extends Service
         $queue = Yii::$app->get('queue');
         $queue->push(new SendSmsJob([
             'phone' => $phone,
-            'message' => "DETIMART tasdiqlash kodi: {$code}",
+            'message' => "DETIMART.UZ tasdiqlash kodi: {$code}",
         ]));
     }
 

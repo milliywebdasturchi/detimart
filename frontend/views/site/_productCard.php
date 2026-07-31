@@ -4,14 +4,43 @@ declare(strict_types=1);
 
 /** @var common\models\Product $product */
 
+use common\repositories\CompareRepository;
+use common\repositories\WishlistRepository;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
 $minPrice = $product->getMinPrice();
 $image = $product->getMainImage();
 $url = ['/product/view', 'slug' => $product->slug];
+
+$inWishlist = false;
+$inCompare = false;
+if (!Yii::$app->user->isGuest) {
+    $wishlistRepository = Yii::$container->get(WishlistRepository::class);
+    $inWishlist = $wishlistRepository->findOne((int) Yii::$app->user->id, (int) $product->id) !== null;
+    $compareRepository = Yii::$container->get(CompareRepository::class);
+    $inCompare = $compareRepository->findOne((int) Yii::$app->user->id, (int) $product->id) !== null;
+}
 ?>
 <div class="product-card">
+    <div class="product-card-actions d-flex gap-1">
+        <?= Html::beginForm(['/wishlist/toggle'], 'post', ['class' => 'd-inline']) ?>
+        <?= Html::hiddenInput('productId', (string) $product->id) ?>
+        <?= Html::submitButton('<i class="bi ' . ($inWishlist ? 'bi-heart-fill' : 'bi-heart') . '"></i>', [
+            'class' => 'btn btn-sm btn-light border',
+            'title' => 'Sevimlilar',
+            'encode' => false,
+        ]) ?>
+        <?= Html::endForm() ?>
+        <?= Html::beginForm(['/compare/toggle'], 'post', ['class' => 'd-inline']) ?>
+        <?= Html::hiddenInput('productId', (string) $product->id) ?>
+        <?= Html::submitButton('<i class="bi ' . ($inCompare ? 'bi-check-square-fill' : 'bi-arrow-left-right') . '"></i>', [
+            'class' => 'btn btn-sm btn-light border',
+            'title' => 'Solishtirish',
+            'encode' => false,
+        ]) ?>
+        <?= Html::endForm() ?>
+    </div>
     <a href="<?= Url::to($url) ?>" class="product-card-image">
         <?php if ($image !== null): ?>
             <img src="<?= Html::encode($image) ?>" alt="<?= Html::encode($product->name) ?>">

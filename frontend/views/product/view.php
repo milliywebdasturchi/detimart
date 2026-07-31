@@ -6,12 +6,23 @@ declare(strict_types=1);
 /** @var common\models\Product $product */
 
 use common\models\ProductVariant;
+use common\repositories\CompareRepository;
+use common\repositories\WishlistRepository;
 use yii\helpers\Html;
 
 $this->title = $product->seo_title ?: $product->name;
 $this->params['meta_description'] = $product->seo_description;
 $this->params['meta_keywords'] = $product->seo_keywords;
 $this->params['breadcrumbs'][] = $this->title;
+
+$inWishlist = false;
+$inCompare = false;
+if (!Yii::$app->user->isGuest) {
+    $wishlistRepository = Yii::$container->get(WishlistRepository::class);
+    $inWishlist = $wishlistRepository->findOne((int) Yii::$app->user->id, (int) $product->id) !== null;
+    $compareRepository = Yii::$container->get(CompareRepository::class);
+    $inCompare = $compareRepository->findOne((int) Yii::$app->user->id, (int) $product->id) !== null;
+}
 ?>
 <div class="product-view">
 
@@ -29,7 +40,25 @@ $this->params['breadcrumbs'][] = $this->title;
         </div>
 
         <div class="col-md-6">
-            <h1><?= Html::encode($product->name) ?></h1>
+            <div class="d-flex justify-content-between align-items-start gap-2">
+                <h1><?= Html::encode($product->name) ?></h1>
+                <div class="d-flex gap-2 flex-shrink-0">
+                    <?= Html::beginForm(['/wishlist/toggle'], 'post', ['class' => 'd-inline']) ?>
+                    <?= Html::hiddenInput('productId', (string) $product->id) ?>
+                    <?= Html::submitButton(
+                        '<i class="bi ' . ($inWishlist ? 'bi-heart-fill' : 'bi-heart') . '"></i> Sevimlilar',
+                        ['class' => 'btn btn-sm btn-outline-danger', 'encode' => false],
+                    ) ?>
+                    <?= Html::endForm() ?>
+                    <?= Html::beginForm(['/compare/toggle'], 'post', ['class' => 'd-inline']) ?>
+                    <?= Html::hiddenInput('productId', (string) $product->id) ?>
+                    <?= Html::submitButton(
+                        '<i class="bi ' . ($inCompare ? 'bi-check-square-fill' : 'bi-arrow-left-right') . '"></i> Solishtirish',
+                        ['class' => 'btn btn-sm btn-outline-secondary', 'encode' => false],
+                    ) ?>
+                    <?= Html::endForm() ?>
+                </div>
+            </div>
             <?php if ($product->brand !== null): ?>
                 <p class="text-body-secondary"><?= Html::encode($product->brand->name) ?></p>
             <?php endif; ?>

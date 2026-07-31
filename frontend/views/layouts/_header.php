@@ -7,6 +7,9 @@ declare(strict_types=1);
 use common\models\User;
 use common\repositories\CartRepository;
 use common\repositories\CategoryRepository;
+use common\repositories\CompareRepository;
+use common\repositories\NotificationRepository;
+use common\repositories\WishlistRepository;
 use yii\helpers\Html;
 use yii\helpers\Url;
 
@@ -16,6 +19,15 @@ if (Yii::$app->user->isGuest) {
     $cart = $cartRepository->findBySession(Yii::$app->session->id);
 } else {
     $cart = $cartRepository->findByUser((int) Yii::$app->user->id);
+}
+
+$wishlistCount = 0;
+$compareCount = 0;
+$unreadNotificationCount = 0;
+if (!Yii::$app->user->isGuest) {
+    $wishlistCount = count(Yii::$container->get(WishlistRepository::class)->findProductIdsByUser((int) Yii::$app->user->id));
+    $compareCount = Yii::$container->get(CompareRepository::class)->countByUser((int) Yii::$app->user->id);
+    $unreadNotificationCount = Yii::$container->get(NotificationRepository::class)->countUnreadByUser((int) Yii::$app->user->id);
 }
 
 $cartItemCount = 0;
@@ -31,7 +43,7 @@ $categoryRepository = Yii::$container->get(CategoryRepository::class);
 $rootCategories = $categoryRepository->findActiveRoots();
 
 $identity = Yii::$app->user->identity;
-$accountLabel = $identity instanceof User ? ($identity->phone ?? $identity->username) : null;
+$accountLabel = $identity instanceof User ? ($identity->full_name ?? $identity->phone ?? $identity->username) : null;
 ?>
 <div class="shop-topbar py-1 d-none d-md-block">
     <div class="container d-flex justify-content-between align-items-center">
@@ -41,8 +53,11 @@ $accountLabel = $identity instanceof User ? ($identity->phone ?? $identity->user
             <?php if (Yii::$app->user->isGuest): ?>
                 <?= Html::a('<i class="bi bi-person me-1"></i>Kirish', ['/auth/request-code'], ['encode' => false]) ?>
             <?php else: ?>
-                <span><i class="bi bi-person-check me-1"></i><?= Html::encode($accountLabel) ?></span>
+                <?= Html::a('<i class="bi bi-heart me-1"></i>Sevimlilar' . ($wishlistCount > 0 ? " ({$wishlistCount})" : ''), ['/wishlist/index'], ['encode' => false]) ?>
+                <?= Html::a('<i class="bi bi-arrow-left-right me-1"></i>Solishtirish' . ($compareCount > 0 ? " ({$compareCount})" : ''), ['/compare/index'], ['encode' => false]) ?>
+                <?= Html::a('<i class="bi bi-bell me-1"></i>Bildirishnomalar' . ($unreadNotificationCount > 0 ? " ({$unreadNotificationCount})" : ''), ['/notification/index'], ['encode' => false]) ?>
                 <?= Html::a('<i class="bi bi-receipt me-1"></i>Buyurtmalarim', ['/order/index'], ['encode' => false]) ?>
+                <?= Html::a('<i class="bi bi-person-check me-1"></i>' . Html::encode($accountLabel), ['/profile/index'], ['encode' => false]) ?>
                 <?= Html::a('<i class="bi bi-box-arrow-right me-1"></i>Chiqish', ['/site/logout'], [
                     'encode' => false,
                     'data' => ['method' => 'post'],

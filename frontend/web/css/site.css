@@ -254,6 +254,7 @@ a.desc:after {
 }
 
 .product-card {
+    position: relative;
     border: 1px solid var(--bs-border-color);
     border-radius: .5rem;
     overflow: hidden;
@@ -266,6 +267,23 @@ a.desc:after {
 .product-card:hover {
     box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
     transform: translateY(-2px);
+}
+
+.product-card-actions {
+    position: absolute;
+    top: .5rem;
+    right: .5rem;
+    z-index: 2;
+}
+
+.product-card-actions .btn {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
 }
 
 .product-card-image {

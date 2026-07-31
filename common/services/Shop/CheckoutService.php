@@ -8,12 +8,14 @@ use common\exceptions\DomainException;
 use common\models\Cart;
 use common\models\CartItem;
 use common\models\CustomerAddress;
+use common\models\Notification;
 use common\models\Order;
 use common\models\OrderItem;
 use common\models\OrderStatusHistory;
 use common\models\ProductVariant;
 use common\models\User;
 use common\repositories\CustomerAddressRepository;
+use common\services\Customer\NotificationService;
 use common\services\Service;
 use Yii;
 
@@ -24,6 +26,7 @@ final class CheckoutService extends Service
 {
     public function __construct(
         private readonly CustomerAddressRepository $addressRepository,
+        private readonly NotificationService $notificationService,
         $config = [],
     ) {
         parent::__construct($config);
@@ -71,10 +74,12 @@ final class CheckoutService extends Service
         $transaction = Yii::$app->db->beginTransaction();
 
         try {
+            $isOnlinePayment = $paymentMethod !== Order::PAYMENT_CASH;
+
             $order = new Order();
             $order->order_number = 'PENDING-' . Yii::$app->security->generateRandomString(8);
             $order->user_id = $user->id;
-            $order->status = Order::STATUS_NEW;
+            $order->status = $isOnlinePayment ? Order::STATUS_PAYMENT_PENDING : Order::STATUS_NEW;
             $order->full_name = $fullName;
             $order->phone = $phone;
             $order->region = $region;
@@ -115,7 +120,7 @@ final class CheckoutService extends Service
 
             $history = new OrderStatusHistory();
             $history->order_id = $order->id;
-            $history->status = Order::STATUS_NEW;
+            $history->status = $order->status;
             $history->save(false);
 
             if ($saveAddress) {
@@ -130,6 +135,13 @@ final class CheckoutService extends Service
 
             throw $e;
         }
+
+        $this->notificationService->notify(
+            (int) $user->id,
+            Notification::TYPE_ORDER,
+            $order->order_number . ' qabul qilindi',
+            'Buyurtmangiz muvaffaqiyatli qabul qilindi. Jami: ' . number_format($itemsTotal, 0, '.', ' ') . " so'm.",
+        );
 
         return $order;
     }

@@ -9,6 +9,8 @@ use common\models\Order;
 use common\models\User;
 use common\repositories\CustomerAddressRepository;
 use common\repositories\OrderRepository;
+use common\services\Payment\PaymentProviderRegistry;
+use common\services\Payment\PaymentService;
 use common\services\Shop\CartService;
 use common\services\Shop\CheckoutService;
 use frontend\models\CheckoutForm;
@@ -28,6 +30,8 @@ final class CheckoutController extends Controller
         private readonly CheckoutService $checkoutService,
         private readonly CustomerAddressRepository $addressRepository,
         private readonly OrderRepository $orderRepository,
+        private readonly PaymentService $paymentService,
+        private readonly PaymentProviderRegistry $paymentProviderRegistry,
         $config = [],
     ) {
         parent::__construct($id, $module, $config);
@@ -116,7 +120,29 @@ final class CheckoutController extends Controller
             return $this->redirect(['index']);
         }
 
-        return $this->redirect(['success', 'orderNumber' => $order->order_number]);
+        if ($order->payment_method === Order::PAYMENT_CASH) {
+            return $this->redirect(['success', 'orderNumber' => $order->order_number]);
+        }
+
+        $provider = $this->paymentProviderRegistry->get($order->payment_method);
+        $result = $this->paymentService->initiate($order, $provider);
+
+        return $this->redirect($result->redirectUrl);
+    }
+
+    public function actionRetry(int $id): Response
+    {
+        $user = $this->requireUser();
+        $order = $this->orderRepository->findOwnById($id, (int) $user->id);
+
+        if ($order === null || $order->status !== Order::STATUS_PAYMENT_PENDING) {
+            throw new NotFoundHttpException('Buyurtma topilmadi.');
+        }
+
+        $provider = $this->paymentProviderRegistry->get($order->payment_method);
+        $result = $this->paymentService->initiate($order, $provider);
+
+        return $this->redirect($result->redirectUrl);
     }
 
     public function actionSuccess(string $orderNumber): string

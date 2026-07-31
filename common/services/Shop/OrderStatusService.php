@@ -4,14 +4,23 @@ declare(strict_types=1);
 
 namespace common\services\Shop;
 
+use common\models\Notification;
 use common\models\Order;
 use common\models\OrderStatusHistory;
 use common\models\ProductVariant;
+use common\services\Customer\NotificationService;
 use common\services\Service;
 use Yii;
 
 final class OrderStatusService extends Service
 {
+    public function __construct(
+        private readonly NotificationService $notificationService,
+        $config = [],
+    ) {
+        parent::__construct($config);
+    }
+
     public function changeStatus(Order $order, int $newStatus, ?string $comment, ?int $actorUserId): void
     {
         $previousStatus = $order->status;
@@ -43,6 +52,15 @@ final class OrderStatusService extends Service
             $transaction->rollBack();
 
             throw $e;
+        }
+
+        if ($newStatus !== $previousStatus) {
+            $this->notificationService->notify(
+                (int) $order->user_id,
+                Notification::TYPE_ORDER,
+                $order->order_number . ': ' . Order::statusLabel($newStatus),
+                'Buyurtmangiz holati o\'zgardi: ' . Order::statusLabel($newStatus) . '.',
+            );
         }
     }
 

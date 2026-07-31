@@ -6,6 +6,7 @@ declare(strict_types=1);
 /** @var common\models\Order $order */
 
 use common\models\Order;
+use common\models\Payment;
 use yii\bootstrap5\ActiveForm;
 use yii\helpers\Html;
 
@@ -107,6 +108,42 @@ $paymentLabels = [
                     <?php endif; ?>
                 </div>
             </div>
+
+            <?php if ($order->payment_method !== Order::PAYMENT_CASH): ?>
+                <div class="card mb-3">
+                    <div class="card-header"><strong>To'lov</strong></div>
+                    <div class="card-body p-0">
+                        <?php if ($order->payments === []): ?>
+                            <p class="text-body-secondary small p-3 mb-0">Hali to'lov urinishi bo'lmagan.</p>
+                        <?php else: ?>
+                            <table class="table table-sm mb-0">
+                                <thead>
+                                <tr>
+                                    <th>Provayder</th>
+                                    <th>Holati</th>
+                                    <th>Tranzaksiya ID</th>
+                                    <th>Sana</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <?php foreach ($order->payments as $payment): ?>
+                                    <tr>
+                                        <td class="text-uppercase"><?= Html::encode($payment->provider) ?></td>
+                                        <td>
+                                            <span class="badge <?= $payment->status === Payment::STATUS_PAID ? 'text-bg-success' : ($payment->status === Payment::STATUS_PENDING ? 'text-bg-warning' : 'text-bg-danger') ?>">
+                                                <?= Html::encode($payment->getStatusLabel()) ?>
+                                            </span>
+                                        </td>
+                                        <td><?= Html::encode($payment->provider_transaction_id ?? '—') ?></td>
+                                        <td><?= Yii::$app->formatter->asDatetime($payment->created_at, 'php:d.m.Y H:i') ?></td>
+                                    </tr>
+                                <?php endforeach; ?>
+                                </tbody>
+                            </table>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            <?php endif; ?>
 
             <div class="card">
                 <div class="card-header"><strong>Holat tarixi</strong></div>

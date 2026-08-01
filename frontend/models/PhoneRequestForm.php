@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace frontend\models;
 
+use Yii;
 use yii\base\Model;
 
 /**
@@ -18,7 +19,7 @@ final class PhoneRequestForm extends Model
         return [
             [['phone'], 'required'],
             [['phone'], 'filter', 'filter' => [self::class, 'normalize']],
-            [['phone'], 'match', 'pattern' => '/^998[0-9]{9}$/', 'message' => 'Telefon raqami noto\'g\'ri. Namuna: 998901234567'],
+            [['phone'], 'match', 'pattern' => '/^998[0-9]{9}$/', 'message' => Yii::t('app', 'Telefon raqami noto\'g\'ri. Namuna: 998901234567')],
         ];
     }
 

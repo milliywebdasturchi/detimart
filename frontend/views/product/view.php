@@ -60,14 +60,14 @@ if (!Yii::$app->user->isGuest) {
                     <?= Html::beginForm(['/wishlist/toggle'], 'post', ['class' => 'd-inline']) ?>
                     <?= Html::hiddenInput('productId', (string) $product->id) ?>
                     <?= Html::submitButton(
-                        '<i class="bi ' . ($inWishlist ? 'bi-heart-fill' : 'bi-heart') . '"></i> Sevimlilar',
+                        '<i class="bi ' . ($inWishlist ? 'bi-heart-fill' : 'bi-heart') . '"></i> ' . Yii::t('app', 'Sevimlilar'),
                         ['class' => 'btn btn-sm btn-outline-danger', 'encode' => false],
                     ) ?>
                     <?= Html::endForm() ?>
                     <?= Html::beginForm(['/compare/toggle'], 'post', ['class' => 'd-inline']) ?>
                     <?= Html::hiddenInput('productId', (string) $product->id) ?>
                     <?= Html::submitButton(
-                        '<i class="bi ' . ($inCompare ? 'bi-check-square-fill' : 'bi-arrow-left-right') . '"></i> Solishtirish',
+                        '<i class="bi ' . ($inCompare ? 'bi-check-square-fill' : 'bi-arrow-left-right') . '"></i> ' . Yii::t('app', 'Solishtirish'),
                         ['class' => 'btn btn-sm btn-outline-secondary', 'encode' => false],
                     ) ?>
                     <?= Html::endForm() ?>
@@ -81,16 +81,16 @@ if (!Yii::$app->user->isGuest) {
                 <a href="#reviews" class="text-decoration-none d-inline-flex align-items-center gap-1 mb-2">
                     <span class="text-warning"><?= $renderStars((float) $averageRating) ?></span>
                     <span class="small text-body-secondary">
-                        <?= Html::encode(number_format((float) $averageRating, 1)) ?> (<?= $reviewCount ?> ta sharh)
+                        <?= Html::encode(number_format((float) $averageRating, 1)) ?> (<?= Yii::t('app', '{count} ta sharh', ['count' => $reviewCount]) ?>)
                     </span>
                 </a>
             <?php endif; ?>
 
             <div class="mb-3"><?= $product->description ?></div>
 
-            <h5>Variantlar</h5>
+            <h5><?= Yii::t('app', 'Variantlar') ?></h5>
             <?php if ($product->variants === []): ?>
-                <p class="text-body-secondary">Hozircha variantlar mavjud emas.</p>
+                <p class="text-body-secondary"><?= Yii::t('app', 'Hozircha variantlar mavjud emas.') ?></p>
             <?php else: ?>
                 <?php foreach ($product->variants as $variant): ?>
                     <?php if ($variant->status !== ProductVariant::STATUS_ACTIVE) {
@@ -105,20 +105,20 @@ if (!Yii::$app->user->isGuest) {
                                 <?php if ($variant->hasActiveSale()): ?>
                                     <div class="mt-1">
                                         <span class="text-body-secondary text-decoration-line-through small">
-                                            <?= Html::encode(number_format((float) $variant->price, 0, '.', ' ')) ?> so'm
+                                            <?= Html::encode(number_format((float) $variant->price, 0, '.', ' ')) ?> <?= Yii::t('app', 'so\'m') ?>
                                         </span>
                                         <span class="fw-bold text-danger ms-1">
-                                            <?= Html::encode(number_format((float) $variant->sale_price, 0, '.', ' ')) ?> so'm
+                                            <?= Html::encode(number_format((float) $variant->sale_price, 0, '.', ' ')) ?> <?= Yii::t('app', 'so\'m') ?>
                                         </span>
                                         <span class="badge text-bg-danger ms-1">-<?= $variant->getDiscountPercent() ?>%</span>
                                     </div>
                                 <?php else: ?>
-                                    <div class="fw-bold mt-1"><?= Html::encode(number_format((float) $variant->price, 0, '.', ' ')) ?> so'm</div>
+                                    <div class="fw-bold mt-1"><?= Html::encode(number_format((float) $variant->price, 0, '.', ' ')) ?> <?= Yii::t('app', 'so\'m') ?></div>
                                 <?php endif; ?>
                                 <div class="small text-body-secondary">
                                     <?= $variant->stock_quantity > 0
-                                        ? $variant->stock_quantity . ' dona omborda'
-                                        : 'Omborda yo\'q' ?>
+                                        ? Yii::t('app', '{qty} dona omborda', ['qty' => $variant->stock_quantity])
+                                        : Yii::t('app', 'Omborda yo\'q') ?>
                                 </div>
                             </div>
                             <?php if ($variant->stock_quantity > 0): ?>
@@ -130,7 +130,7 @@ if (!Yii::$app->user->isGuest) {
                                     'min' => 1,
                                     'max' => $variant->stock_quantity,
                                 ]) ?>
-                                <?= Html::submitButton('Savatga qo\'shish', ['class' => 'btn btn-primary btn-sm']) ?>
+                                <?= Html::submitButton(Yii::t('app', 'Savatga qo\'shish'), ['class' => 'btn btn-primary btn-sm']) ?>
                                 <?= Html::endForm() ?>
                             <?php endif; ?>
                         </div>
@@ -142,10 +142,10 @@ if (!Yii::$app->user->isGuest) {
 
     <div id="reviews" class="row mt-5">
         <div class="col-lg-8">
-            <h3 class="h5 mb-3">Sharhlar<?= $reviewCount > 0 ? " ({$reviewCount})" : '' ?></h3>
+            <h3 class="h5 mb-3"><?= Yii::t('app', 'Sharhlar') ?><?= $reviewCount > 0 ? " ({$reviewCount})" : '' ?></h3>
 
             <?php if ($reviews === []): ?>
-                <p class="text-body-secondary">Hozircha sharhlar yo'q. Birinchi bo'lib fikr bildiring!</p>
+                <p class="text-body-secondary"><?= Yii::t('app', 'Hozircha sharhlar yo\'q. Birinchi bo\'lib fikr bildiring!') ?></p>
             <?php else: ?>
                 <?php foreach ($reviews as $review): ?>
                     <div class="card mb-2">
@@ -155,7 +155,7 @@ if (!Yii::$app->user->isGuest) {
                                     <span class="text-warning small"><?= $renderStars((float) $review->rating) ?></span>
                                     <span class="fw-semibold ms-1"><?= Html::encode($review->user->full_name ?? $review->user->phone) ?></span>
                                     <?php if ($review->isVerifiedPurchase()): ?>
-                                        <span class="badge text-bg-success ms-1">Tasdiqlangan xarid</span>
+                                        <span class="badge text-bg-success ms-1"><?= Yii::t('app', 'Tasdiqlangan xarid') ?></span>
                                     <?php endif; ?>
                                 </div>
                                 <span class="small text-body-secondary"><?= Yii::$app->formatter->asDatetime($review->created_at, 'php:d.m.Y') ?></span>
@@ -171,25 +171,25 @@ if (!Yii::$app->user->isGuest) {
             <?php if (Yii::$app->user->isGuest): ?>
                 <div class="card">
                     <div class="card-body">
-                        <p class="small text-body-secondary mb-2">Sharh qoldirish uchun tizimga kiring.</p>
-                        <?= Html::a('Kirish', ['/auth/request-code'], ['class' => 'btn btn-sm btn-outline-primary']) ?>
+                        <p class="small text-body-secondary mb-2"><?= Yii::t('app', 'Sharh qoldirish uchun tizimga kiring.') ?></p>
+                        <?= Html::a(Yii::t('app', 'Kirish'), ['/auth/request-code'], ['class' => 'btn btn-sm btn-outline-primary']) ?>
                     </div>
                 </div>
             <?php elseif ($ownReview !== null): ?>
                 <div class="card">
                     <div class="card-body small text-body-secondary">
-                        Siz bu mahsulotga sharh qoldirgansiz
+                        <?= Yii::t('app', 'Siz bu mahsulotga sharh qoldirgansiz') ?>
                         (<?= Html::encode($ownReview->getStatusLabel()) ?>).
                     </div>
                 </div>
             <?php else: ?>
                 <div class="card">
-                    <div class="card-header"><strong>Sharh qoldirish</strong></div>
+                    <div class="card-header"><strong><?= Yii::t('app', 'Sharh qoldirish') ?></strong></div>
                     <div class="card-body">
                         <?= Html::beginForm(['/review/create'], 'post') ?>
                         <?= Html::hiddenInput('productId', (string) $product->id) ?>
                         <div class="mb-3">
-                            <label class="form-label small fw-semibold">Baho</label>
+                            <label class="form-label small fw-semibold"><?= Yii::t('app', 'Baho') ?></label>
                             <select name="rating" class="form-select" required>
                                 <?php for ($i = 5; $i >= 1; $i--): ?>
                                     <option value="<?= $i ?>"><?= str_repeat('★', $i) ?> (<?= $i ?>)</option>
@@ -197,10 +197,10 @@ if (!Yii::$app->user->isGuest) {
                             </select>
                         </div>
                         <div class="mb-3">
-                            <label class="form-label small fw-semibold">Fikringiz</label>
+                            <label class="form-label small fw-semibold"><?= Yii::t('app', 'Fikringiz') ?></label>
                             <textarea name="comment" class="form-control" rows="3" required></textarea>
                         </div>
-                        <?= Html::submitButton('Yuborish', ['class' => 'btn btn-primary w-100']) ?>
+                        <?= Html::submitButton(Yii::t('app', 'Yuborish'), ['class' => 'btn btn-primary w-100']) ?>
                         <?= Html::endForm() ?>
                     </div>
                 </div>

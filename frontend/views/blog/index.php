@@ -17,7 +17,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1 class="h3 mb-4"><?= Html::encode($this->title) ?></h1>
 
     <?php if ($posts === []): ?>
-        <p class="text-body-secondary">Hozircha maqolalar yo'q.</p>
+        <p class="text-body-secondary"><?= Yii::t('app', 'Hozircha maqolalar yo\'q.') ?></p>
     <?php else: ?>
         <div class="row g-4">
             <?php foreach ($posts as $post): ?>

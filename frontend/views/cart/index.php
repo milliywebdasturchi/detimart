@@ -8,7 +8,7 @@ declare(strict_types=1);
 
 use yii\helpers\Html;
 
-$this->title = 'Savat';
+$this->title = Yii::t('app', 'Savat');
 $this->params['breadcrumbs'][] = $this->title;
 $items = $cart->items;
 ?>
@@ -17,15 +17,15 @@ $items = $cart->items;
     <h1><?= Html::encode($this->title) ?></h1>
 
     <?php if ($items === []): ?>
-        <p class="text-body-secondary">Savat bo'sh.</p>
+        <p class="text-body-secondary"><?= Yii::t('app', 'Savat bo\'sh.') ?></p>
     <?php else: ?>
         <table class="table align-middle">
             <thead>
             <tr>
-                <th>Mahsulot</th>
-                <th>Narx</th>
-                <th>Miqdor</th>
-                <th>Jami</th>
+                <th><?= Yii::t('app', 'Mahsulot') ?></th>
+                <th><?= Yii::t('app', 'Narx') ?></th>
+                <th><?= Yii::t('app', 'Miqdor') ?></th>
+                <th><?= Yii::t('app', 'Jami') ?></th>
                 <th></th>
             </tr>
             </thead>
@@ -41,7 +41,7 @@ $items = $cart->items;
                             <?php endforeach; ?>
                         </div>
                     </td>
-                    <td><?= Html::encode($item->price) ?> so'm</td>
+                    <td><?= Html::encode($item->price) ?> <?= Yii::t('app', 'so\'m') ?></td>
                     <td>
                         <?= Html::beginForm(['/cart/update'], 'post', ['class' => 'd-flex align-items-center gap-1']) ?>
                         <?= Html::hiddenInput('itemId', (string) $item->id) ?>
@@ -51,14 +51,14 @@ $items = $cart->items;
                             'min' => 0,
                             'max' => $variant->stock_quantity,
                         ]) ?>
-                        <?= Html::submitButton('Yangilash', ['class' => 'btn btn-outline-secondary btn-sm']) ?>
+                        <?= Html::submitButton(Yii::t('app', 'Yangilash'), ['class' => 'btn btn-outline-secondary btn-sm']) ?>
                         <?= Html::endForm() ?>
                     </td>
-                    <td><?= Html::encode(number_format($item->getLineTotal(), 2, '.', ' ')) ?> so'm</td>
+                    <td><?= Html::encode(number_format($item->getLineTotal(), 2, '.', ' ')) ?> <?= Yii::t('app', 'so\'m') ?></td>
                     <td>
                         <?= Html::beginForm(['/cart/remove'], 'post') ?>
                         <?= Html::hiddenInput('itemId', (string) $item->id) ?>
-                        <?= Html::submitButton('O\'chirish', ['class' => 'btn btn-outline-danger btn-sm']) ?>
+                        <?= Html::submitButton(Yii::t('app', 'O\'chirish'), ['class' => 'btn btn-outline-danger btn-sm']) ?>
                         <?= Html::endForm() ?>
                     </td>
                 </tr>
@@ -67,10 +67,10 @@ $items = $cart->items;
         </table>
 
         <div class="text-end mb-3">
-            <span class="fw-bold fs-5">Jami: <?= Html::encode(number_format($total, 2, '.', ' ')) ?> so'm</span>
+            <span class="fw-bold fs-5"><?= Yii::t('app', 'Jami') ?>: <?= Html::encode(number_format($total, 2, '.', ' ')) ?> <?= Yii::t('app', 'so\'m') ?></span>
         </div>
         <div class="text-end">
-            <?= Html::a('Buyurtma berish', ['/checkout/index'], [
+            <?= Html::a(Yii::t('app', 'Buyurtma berish'), ['/checkout/index'], [
                 'class' => 'btn btn-lg',
                 'style' => 'background:var(--dm-pink);color:#fff;',
             ]) ?>

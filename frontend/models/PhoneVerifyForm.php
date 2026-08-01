@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace frontend\models;
 
+use Yii;
 use yii\base\Model;
 
 /**
@@ -20,7 +21,7 @@ final class PhoneVerifyForm extends Model
         return [
             [['phone', 'code'], 'required'],
             [['phone'], 'match', 'pattern' => '/^998[0-9]{9}$/'],
-            [['code'], 'match', 'pattern' => '/^[0-9]{6}$/', 'message' => 'Kod 6 ta raqamdan iborat bo\'lishi kerak.'],
+            [['code'], 'match', 'pattern' => '/^[0-9]{6}$/', 'message' => Yii::t('app', 'Kod 6 ta raqamdan iborat bo\'lishi kerak.')],
         ];
     }
 }

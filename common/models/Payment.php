@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace common\models;
 
+use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -67,11 +68,11 @@ class Payment extends ActiveRecord
     public static function statusLabel(int $status): string
     {
         return match ($status) {
-            self::STATUS_PENDING => 'Kutilmoqda',
-            self::STATUS_PAID => 'To\'landi',
-            self::STATUS_FAILED => 'Muvaffaqiyatsiz',
-            self::STATUS_CANCELLED => 'Bekor qilindi',
-            default => 'Noma\'lum',
+            self::STATUS_PENDING => Yii::t('app', 'Kutilmoqda'),
+            self::STATUS_PAID => Yii::t('app', 'To\'landi'),
+            self::STATUS_FAILED => Yii::t('app', 'Muvaffaqiyatsiz'),
+            self::STATUS_CANCELLED => Yii::t('app', 'Bekor qilindi'),
+            default => Yii::t('app', 'Noma\'lum'),
         };
     }
 

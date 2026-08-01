@@ -8,7 +8,7 @@ declare(strict_types=1);
 use common\models\ProductVariant;
 use yii\helpers\Html;
 
-$this->title = 'Solishtirish';
+$this->title = Yii::t('app', 'Solishtirish');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="compare-index">
@@ -16,18 +16,18 @@ $this->params['breadcrumbs'][] = $this->title;
     <?= $this->render('//layouts/_cabinetNav') ?>
 
     <?php if ($items === []): ?>
-        <p class="text-body-secondary">Solishtirish uchun mahsulot tanlanmagan.</p>
+        <p class="text-body-secondary"><?= Yii::t('app', 'Solishtirish uchun mahsulot tanlanmagan.') ?></p>
     <?php else: ?>
         <div class="d-flex justify-content-end mb-2">
             <?= Html::beginForm(['clear'], 'post') ?>
-            <?= Html::submitButton('Ro\'yxatni tozalash', ['class' => 'btn btn-sm btn-outline-secondary']) ?>
+            <?= Html::submitButton(Yii::t('app', 'Ro\'yxatni tozalash'), ['class' => 'btn btn-sm btn-outline-secondary']) ?>
             <?= Html::endForm() ?>
         </div>
         <div class="table-responsive">
             <table class="table table-bordered align-middle">
                 <tbody>
                 <tr>
-                    <th style="width: 160px;">Mahsulot</th>
+                    <th style="width: 160px;"><?= Yii::t('app', 'Mahsulot') ?></th>
                     <?php foreach ($items as $item): ?>
                         <?php $product = $item->product; ?>
                         <td class="text-center" style="min-width: 200px;">
@@ -39,22 +39,22 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?php endforeach; ?>
                 </tr>
                 <tr>
-                    <th>Brend</th>
+                    <th><?= Yii::t('app', 'Brend') ?></th>
                     <?php foreach ($items as $item): ?>
                         <td class="text-center"><?= Html::encode($item->product->brand->name ?? '—') ?></td>
                     <?php endforeach; ?>
                 </tr>
                 <tr>
-                    <th>Narxi</th>
+                    <th><?= Yii::t('app', 'Narxi') ?></th>
                     <?php foreach ($items as $item): ?>
                         <td class="text-center">
                             <?php $minPrice = $item->product->getMinPrice(); ?>
-                            <?= $minPrice !== null ? Html::encode(number_format((float) $minPrice, 0, '.', ' ')) . " so'm" : 'Mavjud emas' ?>
+                            <?= $minPrice !== null ? Html::encode(number_format((float) $minPrice, 0, '.', ' ')) . ' ' . Yii::t('app', 'so\'m') : Yii::t('app', 'Mavjud emas') ?>
                         </td>
                     <?php endforeach; ?>
                 </tr>
                 <tr>
-                    <th>Xususiyatlari</th>
+                    <th><?= Yii::t('app', 'Xususiyatlari') ?></th>
                     <?php foreach ($items as $item): ?>
                         <td class="text-center">
                             <?php
@@ -80,7 +80,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         <td class="text-center">
                             <?= Html::beginForm(['/compare/toggle'], 'post') ?>
                             <?= Html::hiddenInput('productId', (string) $item->product_id) ?>
-                            <?= Html::submitButton('Olib tashlash', ['class' => 'btn btn-sm btn-outline-danger']) ?>
+                            <?= Html::submitButton(Yii::t('app', 'Olib tashlash'), ['class' => 'btn btn-sm btn-outline-danger']) ?>
                             <?= Html::endForm() ?>
                         </td>
                     <?php endforeach; ?>

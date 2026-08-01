@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace common\models;
 
+use Yii;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
 
@@ -49,8 +50,8 @@ class StockMovement extends ActiveRecord
     public static function typeLabel(string $type): string
     {
         return match ($type) {
-            self::TYPE_IN => 'Kirim',
-            self::TYPE_OUT => 'Chiqim',
+            self::TYPE_IN => Yii::t('app', 'Kirim'),
+            self::TYPE_OUT => Yii::t('app', 'Chiqim'),
             default => $type,
         };
     }
@@ -58,14 +59,14 @@ class StockMovement extends ActiveRecord
     public static function reasonLabel(string $reason): string
     {
         return match ($reason) {
-            self::REASON_PURCHASE => 'Xarid (yetkazib beruvchidan)',
-            self::REASON_SALE => 'Sotuv',
-            self::REASON_RETURN => 'Qaytarish',
-            self::REASON_ADJUSTMENT => 'Inventarizatsiya tuzatishi',
-            self::REASON_CORRECTION => 'Xato tuzatish',
-            self::REASON_ORDER_CANCELLED => 'Buyurtma bekor qilindi',
-            self::REASON_INITIAL => 'Boshlang\'ich qoldiq',
-            self::REASON_IMPORT => 'Excel import',
+            self::REASON_PURCHASE => Yii::t('app', 'Xarid (yetkazib beruvchidan)'),
+            self::REASON_SALE => Yii::t('app', 'Sotuv'),
+            self::REASON_RETURN => Yii::t('app', 'Qaytarish'),
+            self::REASON_ADJUSTMENT => Yii::t('app', 'Inventarizatsiya tuzatishi'),
+            self::REASON_CORRECTION => Yii::t('app', 'Xato tuzatish'),
+            self::REASON_ORDER_CANCELLED => Yii::t('app', 'Buyurtma bekor qilindi'),
+            self::REASON_INITIAL => Yii::t('app', 'Boshlang\'ich qoldiq'),
+            self::REASON_IMPORT => Yii::t('app', 'Excel import'),
             default => $reason,
         };
     }

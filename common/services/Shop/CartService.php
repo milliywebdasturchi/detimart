@@ -44,7 +44,7 @@ final class CartService extends Service
         $variant = $this->productVariantRepository->findById($productVariantId);
 
         if ($variant === null || $variant->status !== ProductVariant::STATUS_ACTIVE) {
-            throw new DomainException('Mahsulot variant topilmadi.');
+            throw new DomainException(Yii::t('app', 'Mahsulot variant topilmadi.'));
         }
 
         $item = $this->cartRepository->findItem((int) $cart->id, $productVariantId);
@@ -125,10 +125,9 @@ final class CartService extends Service
     private function assertInStock(ProductVariant $variant, int $quantity): void
     {
         if ($quantity > $variant->stock_quantity) {
-            throw new DomainException(sprintf(
-                'Omborda yetarli mahsulot yo\'q. Mavjud: %d dona.',
-                $variant->stock_quantity,
-            ));
+            throw new DomainException(Yii::t('app', 'Omborda yetarli mahsulot yo\'q. Mavjud: {qty} dona.', [
+                'qty' => $variant->stock_quantity,
+            ]));
         }
     }
 
@@ -137,7 +136,7 @@ final class CartService extends Service
         $item = CartItem::findOne(['id' => $cartItemId, 'cart_id' => $cart->id]);
 
         if ($item === null) {
-            throw new DomainException('Savat elementi topilmadi.');
+            throw new DomainException(Yii::t('app', 'Savat elementi topilmadi.'));
         }
 
         return $item;

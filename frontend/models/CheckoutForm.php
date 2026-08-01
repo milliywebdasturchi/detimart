@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace frontend\models;
 
 use common\models\Order;
+use Yii;
 use yii\base\Model;
 
 final class CheckoutForm extends Model
@@ -32,7 +33,7 @@ final class CheckoutForm extends Model
         return [
             [['fullName', 'phone', 'region', 'addressLine', 'deliveryType', 'paymentMethod'], 'required'],
             ['fullName', 'string', 'max' => 255],
-            ['phone', 'match', 'pattern' => '/^998[0-9]{9}$/', 'message' => 'Telefon raqami noto\'g\'ri. Namuna: 998901234567'],
+            ['phone', 'match', 'pattern' => '/^998[0-9]{9}$/', 'message' => Yii::t('app', 'Telefon raqami noto\'g\'ri. Namuna: 998901234567')],
             ['region', 'string', 'max' => 255],
             ['addressLine', 'string'],
             ['deliveryType', 'in', 'range' => [Order::DELIVERY_COURIER, Order::DELIVERY_PICKUP]],
@@ -48,15 +49,15 @@ final class CheckoutForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'fullName' => 'F.I.Sh.',
-            'phone' => 'Telefon raqami',
-            'region' => 'Viloyat / shahar',
-            'addressLine' => 'Manzil',
-            'deliveryType' => 'Yetkazib berish turi',
-            'paymentMethod' => 'To\'lov usuli',
-            'comment' => 'Izoh',
-            'saveAddress' => 'Manzilni keyingi safar uchun saqlash',
-            'promoCode' => 'Promo kod (ixtiyoriy)',
+            'fullName' => Yii::t('app', 'F.I.Sh.'),
+            'phone' => Yii::t('app', 'Telefon raqami'),
+            'region' => Yii::t('app', 'Viloyat / shahar'),
+            'addressLine' => Yii::t('app', 'Manzil'),
+            'deliveryType' => Yii::t('app', 'Yetkazib berish turi'),
+            'paymentMethod' => Yii::t('app', 'To\'lov usuli'),
+            'comment' => Yii::t('app', 'Izoh'),
+            'saveAddress' => Yii::t('app', 'Manzilni keyingi safar uchun saqlash'),
+            'promoCode' => Yii::t('app', 'Promo kod (ixtiyoriy)'),
         ];
     }
 }

@@ -52,22 +52,21 @@ final class CheckoutService extends Service
         $items = $cart->items;
 
         if ($items === []) {
-            throw new DomainException('Savat bo\'sh.');
+            throw new DomainException(Yii::t('app', 'Savat bo\'sh.'));
         }
 
         foreach ($items as $item) {
             $variant = $item->productVariant;
 
             if ($variant->status !== ProductVariant::STATUS_ACTIVE) {
-                throw new DomainException('Savatdagi mahsulotlardan biri endi mavjud emas.');
+                throw new DomainException(Yii::t('app', 'Savatdagi mahsulotlardan biri endi mavjud emas.'));
             }
 
             if ($variant->stock_quantity < $item->quantity) {
-                throw new DomainException(sprintf(
-                    '"%s" uchun omborda yetarli mahsulot yo\'q. Mavjud: %d dona.',
-                    $variant->product->name,
-                    $variant->stock_quantity,
-                ));
+                throw new DomainException(Yii::t('app', '"{name}" uchun omborda yetarli mahsulot yo\'q. Mavjud: {qty} dona.', [
+                    'name' => $variant->product->name,
+                    'qty' => $variant->stock_quantity,
+                ]));
             }
         }
 

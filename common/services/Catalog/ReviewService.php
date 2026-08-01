@@ -9,6 +9,7 @@ use common\models\Review;
 use common\repositories\OrderItemRepository;
 use common\repositories\ReviewRepository;
 use common\services\Service;
+use Yii;
 
 final class ReviewService extends Service
 {
@@ -23,7 +24,7 @@ final class ReviewService extends Service
     public function create(int $userId, int $productId, int $rating, string $comment): Review
     {
         if ($this->reviewRepository->findByUserAndProduct($userId, $productId) !== null) {
-            throw new DomainException('Siz bu mahsulotga sharh qoldirgansiz.');
+            throw new DomainException(Yii::t('app', 'Siz bu mahsulotga sharh qoldirgansiz.'));
         }
 
         $review = new Review();

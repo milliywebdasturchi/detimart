@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace common\models;
 
+use Yii;
 use yii\behaviors\TimestampBehavior;
 use yii\db\ActiveQuery;
 use yii\db\ActiveRecord;
@@ -112,15 +113,15 @@ class Order extends ActiveRecord
     public static function statusLabel(int $status): string
     {
         return match ($status) {
-            self::STATUS_CANCELLED => 'Bekor qilindi',
-            self::STATUS_NEW => 'Yangi',
-            self::STATUS_PAYMENT_PENDING => 'To\'lov kutilmoqda',
-            self::STATUS_CONFIRMED => 'Tasdiqlandi',
-            self::STATUS_PROCESSING => 'Tayyorlanmoqda',
-            self::STATUS_SHIPPED => 'Jo\'natildi',
-            self::STATUS_DELIVERED => 'Yetkazildi',
-            self::STATUS_RETURNED => 'Qaytarildi',
-            default => 'Noma\'lum',
+            self::STATUS_CANCELLED => Yii::t('app', 'Bekor qilindi'),
+            self::STATUS_NEW => Yii::t('app', 'Yangi'),
+            self::STATUS_PAYMENT_PENDING => Yii::t('app', 'To\'lov kutilmoqda'),
+            self::STATUS_CONFIRMED => Yii::t('app', 'Tasdiqlandi'),
+            self::STATUS_PROCESSING => Yii::t('app', 'Tayyorlanmoqda'),
+            self::STATUS_SHIPPED => Yii::t('app', 'Jo\'natildi'),
+            self::STATUS_DELIVERED => Yii::t('app', 'Yetkazildi'),
+            self::STATUS_RETURNED => Yii::t('app', 'Qaytarildi'),
+            default => Yii::t('app', 'Noma\'lum'),
         };
     }
 

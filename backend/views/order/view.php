@@ -10,13 +10,13 @@ use common\models\Payment;
 use yii\bootstrap5\ActiveForm;
 use yii\helpers\Html;
 
-$this->title = 'Buyurtma ' . $order->order_number;
-$this->params['breadcrumbs'][] = ['label' => 'Buyurtmalar', 'url' => ['index']];
+$this->title = Yii::t('app', 'Buyurtma') . ' ' . $order->order_number;
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Buyurtmalar'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $order->order_number;
 
-$deliveryLabel = $order->delivery_type === Order::DELIVERY_PICKUP ? 'Do\'kondan olib ketish' : 'Kuryer orqali yetkazib berish';
+$deliveryLabel = $order->delivery_type === Order::DELIVERY_PICKUP ? Yii::t('app', 'Do\'kondan olib ketish') : Yii::t('app', 'Kuryer orqali yetkazib berish');
 $paymentLabels = [
-    Order::PAYMENT_CASH => 'Naqd pul',
+    Order::PAYMENT_CASH => Yii::t('app', 'Naqd pul'),
     Order::PAYMENT_CLICK => 'Click',
     Order::PAYMENT_PAYME => 'Payme',
     Order::PAYMENT_PAYNET => 'Paynet',
@@ -32,15 +32,15 @@ $paymentLabels = [
     <div class="row g-4">
         <div class="col-lg-7">
             <div class="card mb-4">
-                <div class="card-header"><strong>Mahsulotlar</strong></div>
+                <div class="card-header"><strong><?= Yii::t('app', 'Mahsulotlar') ?></strong></div>
                 <div class="card-body p-0">
                     <table class="table mb-0">
                         <thead>
                         <tr>
-                            <th>Mahsulot</th>
-                            <th>Narx</th>
-                            <th>Miqdor</th>
-                            <th>Jami</th>
+                            <th><?= Yii::t('app', 'Mahsulot') ?></th>
+                            <th><?= Yii::t('app', 'Narx') ?></th>
+                            <th><?= Yii::t('app', 'Miqdor') ?></th>
+                            <th><?= Yii::t('app', 'Jami') ?></th>
                         </tr>
                         </thead>
                         <tbody>
@@ -52,9 +52,9 @@ $paymentLabels = [
                                         <div class="small text-body-secondary"><?= Html::encode($item->variant_label) ?></div>
                                     <?php endif; ?>
                                 </td>
-                                <td><?= Html::encode(number_format((float) $item->price, 0, '.', ' ')) ?> so'm</td>
+                                <td><?= Html::encode(number_format((float) $item->price, 0, '.', ' ')) ?> <?= Yii::t('app', 'so\'m') ?></td>
                                 <td><?= $item->quantity ?></td>
-                                <td><?= Html::encode(number_format((float) $item->line_total, 0, '.', ' ')) ?> so'm</td>
+                                <td><?= Html::encode(number_format((float) $item->line_total, 0, '.', ' ')) ?> <?= Yii::t('app', 'so\'m') ?></td>
                             </tr>
                         <?php endforeach; ?>
                         </tbody>
@@ -63,28 +63,28 @@ $paymentLabels = [
                 <div class="card-footer">
                     <?php if ((float) $order->discount_amount > 0): ?>
                         <div class="d-flex justify-content-between small text-body-secondary mb-1">
-                            <span>Mahsulotlar</span>
-                            <span><?= Html::encode(number_format((float) $order->items_total, 0, '.', ' ')) ?> so'm</span>
+                            <span><?= Yii::t('app', 'Mahsulotlar') ?></span>
+                            <span><?= Html::encode(number_format((float) $order->items_total, 0, '.', ' ')) ?> <?= Yii::t('app', 'so\'m') ?></span>
                         </div>
                         <div class="d-flex justify-content-between small text-success mb-1">
-                            <span>Chegirma<?= $order->promo_code !== null ? ' (' . Html::encode($order->promo_code) . ')' : '' ?></span>
-                            <span>-<?= Html::encode(number_format((float) $order->discount_amount, 0, '.', ' ')) ?> so'm</span>
+                            <span><?= Yii::t('app', 'Chegirma') ?><?= $order->promo_code !== null ? ' (' . Html::encode($order->promo_code) . ')' : '' ?></span>
+                            <span>-<?= Html::encode(number_format((float) $order->discount_amount, 0, '.', ' ')) ?> <?= Yii::t('app', 'so\'m') ?></span>
                         </div>
                     <?php endif; ?>
                     <div class="d-flex justify-content-between fw-bold">
-                        <span>Jami</span>
-                        <span><?= Html::encode(number_format((float) $order->total, 0, '.', ' ')) ?> so'm</span>
+                        <span><?= Yii::t('app', 'Jami') ?></span>
+                        <span><?= Html::encode(number_format((float) $order->total, 0, '.', ' ')) ?> <?= Yii::t('app', 'so\'m') ?></span>
                     </div>
                 </div>
             </div>
 
             <div class="card">
-                <div class="card-header"><strong>Holatni o'zgartirish</strong></div>
+                <div class="card-header"><strong><?= Yii::t('app', 'Holatni o\'zgartirish') ?></strong></div>
                 <div class="card-body">
                     <?php $form = ActiveForm::begin(['action' => ['change-status', 'id' => $order->id]]); ?>
                     <div class="row g-2 align-items-end">
                         <div class="col-md-5">
-                            <label class="form-label small fw-semibold">Yangi holat</label>
+                            <label class="form-label small fw-semibold"><?= Yii::t('app', 'Yangi holat') ?></label>
                             <select name="status" class="form-select">
                                 <?php foreach (Order::statusList() as $status): ?>
                                     <option value="<?= $status ?>" <?= $status === $order->status ? 'selected' : '' ?>>
@@ -94,11 +94,11 @@ $paymentLabels = [
                             </select>
                         </div>
                         <div class="col-md-5">
-                            <label class="form-label small fw-semibold">Izoh (ixtiyoriy)</label>
+                            <label class="form-label small fw-semibold"><?= Yii::t('app', 'Izoh (ixtiyoriy)') ?></label>
                             <input type="text" name="comment" class="form-control">
                         </div>
                         <div class="col-md-2">
-                            <?= Html::submitButton('Saqlash', ['class' => 'btn btn-primary w-100']) ?>
+                            <?= Html::submitButton(Yii::t('app', 'Saqlash'), ['class' => 'btn btn-primary w-100']) ?>
                         </div>
                     </div>
                     <?php ActiveForm::end(); ?>
@@ -108,33 +108,33 @@ $paymentLabels = [
 
         <div class="col-lg-5">
             <div class="card mb-3">
-                <div class="card-header"><strong>Mijoz va yetkazib berish</strong></div>
+                <div class="card-header"><strong><?= Yii::t('app', 'Mijoz va yetkazib berish') ?></strong></div>
                 <div class="card-body small">
                     <p class="mb-1"><?= Html::encode($order->full_name) ?> · <?= Html::encode($order->phone) ?></p>
                     <p class="mb-1"><?= Html::encode($order->region) ?></p>
                     <p class="mb-1"><?= Html::encode($order->address_line) ?></p>
-                    <p class="mb-1">Usul: <?= Html::encode($deliveryLabel) ?></p>
-                    <p class="mb-0">To'lov: <?= Html::encode($paymentLabels[$order->payment_method] ?? $order->payment_method) ?></p>
+                    <p class="mb-1"><?= Yii::t('app', 'Usul') ?>: <?= Html::encode($deliveryLabel) ?></p>
+                    <p class="mb-0"><?= Yii::t('app', 'To\'lov') ?>: <?= Html::encode($paymentLabels[$order->payment_method] ?? $order->payment_method) ?></p>
                     <?php if ($order->comment !== null && $order->comment !== ''): ?>
-                        <p class="mb-0 mt-2">Mijoz izohi: <?= Html::encode($order->comment) ?></p>
+                        <p class="mb-0 mt-2"><?= Yii::t('app', 'Mijoz izohi') ?>: <?= Html::encode($order->comment) ?></p>
                     <?php endif; ?>
                 </div>
             </div>
 
             <?php if ($order->payment_method !== Order::PAYMENT_CASH): ?>
                 <div class="card mb-3">
-                    <div class="card-header"><strong>To'lov</strong></div>
+                    <div class="card-header"><strong><?= Yii::t('app', 'To\'lov') ?></strong></div>
                     <div class="card-body p-0">
                         <?php if ($order->payments === []): ?>
-                            <p class="text-body-secondary small p-3 mb-0">Hali to'lov urinishi bo'lmagan.</p>
+                            <p class="text-body-secondary small p-3 mb-0"><?= Yii::t('app', 'Hali to\'lov urinishi bo\'lmagan.') ?></p>
                         <?php else: ?>
                             <table class="table table-sm mb-0">
                                 <thead>
                                 <tr>
-                                    <th>Provayder</th>
-                                    <th>Holati</th>
-                                    <th>Tranzaksiya ID</th>
-                                    <th>Sana</th>
+                                    <th><?= Yii::t('app', 'Provayder') ?></th>
+                                    <th><?= Yii::t('app', 'Holati') ?></th>
+                                    <th><?= Yii::t('app', 'Tranzaksiya ID') ?></th>
+                                    <th><?= Yii::t('app', 'Sana') ?></th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -158,7 +158,7 @@ $paymentLabels = [
             <?php endif; ?>
 
             <div class="card">
-                <div class="card-header"><strong>Holat tarixi</strong></div>
+                <div class="card-header"><strong><?= Yii::t('app', 'Holat tarixi') ?></strong></div>
                 <ul class="list-group list-group-flush">
                     <?php foreach ($order->statusHistory as $entry): ?>
                         <li class="list-group-item small">

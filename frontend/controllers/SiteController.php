@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace frontend\controllers;
 
+use common\bootstrap\LanguageBootstrap;
 use common\models\Banner;
 use common\models\LoginForm;
 use common\repositories\BannerRepository;
@@ -23,6 +24,7 @@ use yii\filters\VerbFilter;
 use yii\mail\MailerInterface;
 use yii\web\BadRequestHttpException;
 use yii\web\Controller;
+use yii\web\Cookie;
 use yii\web\ErrorAction;
 use yii\web\Response;
 
@@ -112,6 +114,22 @@ class SiteController extends Controller
             'categorySections' => $categorySections,
             'banners' => $this->bannerRepository->findActiveByPosition(Banner::POSITION_HOME_SLIDER),
         ]);
+    }
+
+    /**
+     * Switches the site language and remembers the choice in a long-lived cookie.
+     */
+    public function actionSetLanguage(string $lang): Response
+    {
+        if (in_array($lang, LanguageBootstrap::SUPPORTED_LANGUAGES, true)) {
+            Yii::$app->response->cookies->add(new Cookie([
+                'name' => LanguageBootstrap::COOKIE_NAME,
+                'value' => $lang,
+                'expire' => time() + 365 * 24 * 3600,
+            ]));
+        }
+
+        return $this->redirect(Yii::$app->request->referrer ?: ['index']);
     }
 
     /**

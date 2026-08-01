@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace frontend\models;
 
+use Yii;
 use yii\base\Model;
 
 final class ProfileForm extends Model
@@ -21,7 +22,7 @@ final class ProfileForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'fullName' => 'F.I.Sh.',
+            'fullName' => Yii::t('app', 'F.I.Sh.'),
         ];
     }
 }

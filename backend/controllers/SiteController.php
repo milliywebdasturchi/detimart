@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace backend\controllers;
 
+use common\bootstrap\LanguageBootstrap;
 use common\models\LoginForm;
 use common\repositories\BrandRepository;
 use common\repositories\CategoryRepository;
@@ -13,6 +14,7 @@ use common\services\Auth\LoginHistoryService;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
+use yii\web\Cookie;
 use yii\web\ErrorAction;
 use yii\web\Response;
 
@@ -44,7 +46,7 @@ class SiteController extends Controller
                 'class' => AccessControl::class,
                 'rules' => [
                     [
-                        'actions' => ['login', 'error'],
+                        'actions' => ['login', 'error', 'set-language'],
                         'allow' => true,
                     ],
                     [
@@ -90,6 +92,22 @@ class SiteController extends Controller
             'recentOrders' => $this->dashboardService->getRecentOrders(),
             'lowStockVariants' => $this->dashboardService->getLowStockVariants(),
         ]);
+    }
+
+    /**
+     * Switches the admin panel language and remembers the choice in a long-lived cookie.
+     */
+    public function actionSetLanguage(string $lang): Response
+    {
+        if (in_array($lang, LanguageBootstrap::SUPPORTED_LANGUAGES, true)) {
+            Yii::$app->response->cookies->add(new Cookie([
+                'name' => LanguageBootstrap::COOKIE_NAME,
+                'value' => $lang,
+                'expire' => time() + 365 * 24 * 3600,
+            ]));
+        }
+
+        return $this->redirect(Yii::$app->request->referrer ?: ['index']);
     }
 
     /**

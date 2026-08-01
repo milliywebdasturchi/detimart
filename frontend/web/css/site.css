@@ -78,6 +78,28 @@ a.desc:after {
     color: var(--dm-pink);
 }
 
+.shop-lang-switch {
+    display: inline-flex;
+    border: 1px solid var(--bs-border-color);
+    border-radius: .25rem;
+    overflow: hidden;
+}
+
+.shop-lang-switch a {
+    padding: .1rem .4rem;
+    font-weight: 600;
+    font-size: .75rem;
+}
+
+.shop-lang-switch a.active {
+    background: var(--dm-pink);
+    color: #fff;
+}
+
+.shop-lang-switch a + a {
+    border-left: 1px solid var(--bs-border-color);
+}
+
 .shop-header {
     padding: 1rem 0;
 }

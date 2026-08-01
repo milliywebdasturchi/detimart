@@ -79,15 +79,14 @@ final class StockMovementService extends Service
         ?int $referenceId = null,
     ): void {
         if ($quantity <= 0) {
-            throw new DomainException('Miqdor musbat son bo\'lishi kerak.');
+            throw new DomainException(Yii::t('app', 'Miqdor musbat son bo\'lishi kerak.'));
         }
 
         if ($type === StockMovement::TYPE_OUT && $variant->stock_quantity < $quantity) {
-            throw new DomainException(sprintf(
-                '"%s" uchun omborda yetarli mahsulot yo\'q. Mavjud: %d dona.',
-                $variant->product->name,
-                $variant->stock_quantity,
-            ));
+            throw new DomainException(Yii::t('app', '"{name}" uchun omborda yetarli mahsulot yo\'q. Mavjud: {qty} dona.', [
+                'name' => $variant->product->name,
+                'qty' => $variant->stock_quantity,
+            ]));
         }
 
         $transaction = Yii::$app->db->beginTransaction();

@@ -30,7 +30,7 @@ final class OtpService extends Service
         $redis = $this->redis();
 
         if ($redis->exists($this->key('resend', $phone))) {
-            throw new DomainException('Yangi kod so\'rashdan oldin biroz kuting.');
+            throw new DomainException(Yii::t('app', 'Yangi kod so\'rashdan oldin biroz kuting.'));
         }
 
         $requests = (int) $redis->incr($this->key('requests', $phone));
@@ -38,7 +38,7 @@ final class OtpService extends Service
             $redis->expire($this->key('requests', $phone), self::REQUEST_WINDOW);
         }
         if ($requests > self::MAX_REQUESTS_PER_WINDOW) {
-            throw new DomainException('Urinishlar soni chegarasiga yetdi, keyinroq urinib ko\'ring.');
+            throw new DomainException(Yii::t('app', 'Urinishlar soni chegarasiga yetdi, keyinroq urinib ko\'ring.'));
         }
 
         $code = str_pad((string) random_int(0, 999999), self::CODE_LENGTH, '0', STR_PAD_LEFT);
@@ -65,7 +65,7 @@ final class OtpService extends Service
             $redis->expire($attemptsKey, self::CODE_TTL);
         }
         if ($attempts > self::MAX_VERIFY_ATTEMPTS) {
-            throw new DomainException('Urinishlar soni chegarasiga yetdi, yangi kod so\'rang.');
+            throw new DomainException(Yii::t('app', 'Urinishlar soni chegarasiga yetdi, yangi kod so\'rang.'));
         }
 
         $storedCode = $redis->get($this->key('code', $phone));

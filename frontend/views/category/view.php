@@ -39,7 +39,7 @@ $this->params['breadcrumbs'][] = $category->name;
     <?php if ($products === []): ?>
         <div class="text-center text-body-secondary py-5">
             <i class="bi bi-box-seam fs-1 d-block mb-2"></i>
-            Bu kategoriyada hozircha mahsulotlar mavjud emas.
+            <?= Yii::t('app', 'Bu kategoriyada hozircha mahsulotlar mavjud emas.') ?>
         </div>
     <?php else: ?>
         <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 mb-4">

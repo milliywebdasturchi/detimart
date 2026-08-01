@@ -9,13 +9,13 @@ declare(strict_types=1);
 use common\models\Order;
 use yii\helpers\Html;
 
-$this->title = 'Buyurtmalar';
+$this->title = Yii::t('app', 'Buyurtmalar');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="order-index">
 
     <div class="mb-3 d-flex flex-wrap gap-2">
-        <?= Html::a('Barchasi', ['index'], [
+        <?= Html::a(Yii::t('app', 'Barchasi'), ['index'], [
             'class' => 'btn btn-sm ' . ($currentStatus === null ? 'btn-primary' : 'btn-outline-secondary'),
         ]) ?>
         <?php foreach (Order::statusList() as $status): ?>
@@ -30,18 +30,18 @@ $this->params['breadcrumbs'][] = $this->title;
             <table class="table table-striped table-hover mb-0">
                 <thead>
                 <tr>
-                    <th>Buyurtma raqami</th>
-                    <th>Mijoz</th>
-                    <th>Sana</th>
-                    <th>Summasi</th>
-                    <th>Holati</th>
-                    <th class="text-end">Amallar</th>
+                    <th><?= Yii::t('app', 'Buyurtma raqami') ?></th>
+                    <th><?= Yii::t('app', 'Mijoz') ?></th>
+                    <th><?= Yii::t('app', 'Sana') ?></th>
+                    <th><?= Yii::t('app', 'Summasi') ?></th>
+                    <th><?= Yii::t('app', 'Holati') ?></th>
+                    <th class="text-end"><?= Yii::t('app', 'Amallar') ?></th>
                 </tr>
                 </thead>
                 <tbody>
                 <?php if ($orders === []): ?>
                     <tr>
-                        <td colspan="6" class="text-center text-body-secondary">Buyurtmalar mavjud emas.</td>
+                        <td colspan="6" class="text-center text-body-secondary"><?= Yii::t('app', 'Buyurtmalar mavjud emas.') ?></td>
                     </tr>
                 <?php else: ?>
                     <?php foreach ($orders as $order): ?>
@@ -52,10 +52,10 @@ $this->params['breadcrumbs'][] = $this->title;
                                 <div class="small text-body-secondary"><?= Html::encode($order->phone) ?></div>
                             </td>
                             <td><?= Yii::$app->formatter->asDatetime($order->created_at, 'php:d.m.Y H:i') ?></td>
-                            <td><?= Html::encode(number_format((float) $order->total, 0, '.', ' ')) ?> so'm</td>
+                            <td><?= Html::encode(number_format((float) $order->total, 0, '.', ' ')) ?> <?= Yii::t('app', 'so\'m') ?></td>
                             <td><span class="badge <?= $order->getStatusBadgeClass() ?>"><?= Html::encode($order->getStatusLabel()) ?></span></td>
                             <td class="text-end">
-                                <?= Html::a('Ko\'rish', ['view', 'id' => $order->id], ['class' => 'btn btn-sm btn-outline-primary']) ?>
+                                <?= Html::a(Yii::t('app', 'Ko\'rish'), ['view', 'id' => $order->id], ['class' => 'btn btn-sm btn-outline-primary']) ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>

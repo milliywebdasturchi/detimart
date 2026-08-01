@@ -9,7 +9,7 @@ declare(strict_types=1);
 use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
 
-$this->title = 'Telefon raqami orqali kirish';
+$this->title = Yii::t('app', 'Telefon raqami orqali kirish');
 $this->params['breadcrumbs'][] = $this->title;
 $htmlIcon = <<<HTML
 {label}<div class="input-group"><span class="input-group-text" aria-hidden="true">%s</span>{input}</div>{error}{hint}
@@ -24,9 +24,9 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                 <div class="d-flex flex-column justify-content-between p-4 p-lg-5 w-100">
                     <div class="fw-bold fs-4">DETIMART</div>
                     <div>
-                        <h2 class="fw-bold mb-3 login-brand-title">Xush<br>kelibsiz</h2>
+                        <h2 class="fw-bold mb-3 login-brand-title"><?= Yii::t('app', 'Xush kelibsiz') ?></h2>
                         <p class="opacity-75 mb-0 login-brand-text">
-                            Telefon raqamingizni kiriting, biz sizga SMS orqali tasdiqlash kodini yuboramiz.
+                            <?= Yii::t('app', 'Telefon raqamingizni kiriting, biz sizga SMS orqali tasdiqlash kodini yuboramiz.') ?>
                         </p>
                     </div>
                 </div>
@@ -37,7 +37,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                     <div class="text-center mb-4">
                         <div class="d-md-none mb-3 fw-bold fs-4">DETIMART</div>
                         <h1 class="h3 fw-bold mb-1"><?= Html::encode($this->title) ?></h1>
-                        <p class="text-body-secondary small">Kirish uchun telefon raqamingizni kiriting</p>
+                        <p class="text-body-secondary small"><?= Yii::t('app', 'Kirish uchun telefon raqamingizni kiriting') ?></p>
                     </div>
 
                     <?php $form = ActiveForm::begin(['id' => 'phone-request-form']); ?>
@@ -51,12 +51,12 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                                 'placeholder' => '998901234567',
                                 'autofocus' => true,
                             ],
-                        ])->textInput()->label('Telefon raqami', $labelOptions) ?>
+                        ])->textInput()->label(Yii::t('app', 'Telefon raqami'), $labelOptions) ?>
                     </div>
 
                     <div class="d-grid">
                         <?= Html::submitButton(
-                            'SMS kod olish',
+                            Yii::t('app', 'SMS kod olish'),
                             [
                                 'class' => 'btn login-btn btn-lg rounded-3 text-white',
                                 'name' => 'request-code-button',
@@ -67,7 +67,7 @@ $labelOptions = ['class' => 'form-label fw-semibold small'];
                     <?php ActiveForm::end(); ?>
 
                     <div class="text-body-secondary text-center mt-3 small">
-                        <?= Html::a('Admin sifatida kirish', ['site/login']) ?>
+                        <?= Html::a(Yii::t('app', 'Admin sifatida kirish'), ['site/login']) ?>
                     </div>
                 </div>
             </div>

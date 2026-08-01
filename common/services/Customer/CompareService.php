@@ -8,6 +8,7 @@ use common\exceptions\DomainException;
 use common\models\CompareItem;
 use common\repositories\CompareRepository;
 use common\services\Service;
+use Yii;
 
 final class CompareService extends Service
 {
@@ -34,10 +35,9 @@ final class CompareService extends Service
         }
 
         if ($this->compareRepository->countByUser($userId) >= self::MAX_ITEMS) {
-            throw new DomainException(sprintf(
-                'Solishtirish uchun bir vaqtning o\'zida ko\'pi bilan %d ta mahsulot tanlash mumkin.',
-                self::MAX_ITEMS,
-            ));
+            throw new DomainException(Yii::t('app', 'Solishtirish uchun bir vaqtning o\'zida ko\'pi bilan {max} ta mahsulot tanlash mumkin.', [
+                'max' => self::MAX_ITEMS,
+            ]));
         }
 
         $item = new CompareItem();

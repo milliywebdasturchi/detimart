@@ -45,10 +45,10 @@ class User extends ActiveRecord implements IdentityInterface
     public static function statusLabel(int $status): string
     {
         return match ($status) {
-            self::STATUS_ACTIVE => 'Faol',
-            self::STATUS_INACTIVE => 'Faol emas',
-            self::STATUS_DELETED => 'O\'chirilgan',
-            default => 'Noma\'lum',
+            self::STATUS_ACTIVE => Yii::t('app', 'Faol'),
+            self::STATUS_INACTIVE => Yii::t('app', 'Faol emas'),
+            self::STATUS_DELETED => Yii::t('app', 'O\'chirilgan'),
+            default => Yii::t('app', 'Noma\'lum'),
         };
     }
 

@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 use yii\helpers\Html;
 
-$this->title = 'Buyurtmalarim';
+$this->title = Yii::t('app', 'Buyurtmalarim');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="order-index">
@@ -17,17 +17,17 @@ $this->params['breadcrumbs'][] = $this->title;
     <h1 class="h3 mb-4"><?= Html::encode($this->title) ?></h1>
 
     <?php if ($orders === []): ?>
-        <p class="text-body-secondary">Hozircha buyurtmalaringiz yo'q.</p>
+        <p class="text-body-secondary"><?= Yii::t('app', 'Hozircha buyurtmalaringiz yo\'q.') ?></p>
     <?php else: ?>
         <div class="card">
             <div class="card-body p-0">
                 <table class="table table-hover mb-0 align-middle">
                     <thead>
                     <tr>
-                        <th>Buyurtma raqami</th>
-                        <th>Sana</th>
-                        <th>Summasi</th>
-                        <th>Holati</th>
+                        <th><?= Yii::t('app', 'Buyurtma raqami') ?></th>
+                        <th><?= Yii::t('app', 'Sana') ?></th>
+                        <th><?= Yii::t('app', 'Summasi') ?></th>
+                        <th><?= Yii::t('app', 'Holati') ?></th>
                         <th></th>
                     </tr>
                     </thead>
@@ -36,10 +36,10 @@ $this->params['breadcrumbs'][] = $this->title;
                         <tr>
                             <td><?= Html::encode($order->order_number) ?></td>
                             <td><?= Yii::$app->formatter->asDatetime($order->created_at, 'php:d.m.Y H:i') ?></td>
-                            <td><?= Html::encode(number_format((float) $order->total, 0, '.', ' ')) ?> so'm</td>
+                            <td><?= Html::encode(number_format((float) $order->total, 0, '.', ' ')) ?> <?= Yii::t('app', 'so\'m') ?></td>
                             <td><span class="badge <?= $order->getStatusBadgeClass() ?>"><?= Html::encode($order->getStatusLabel()) ?></span></td>
                             <td class="text-end">
-                                <?= Html::a('Ko\'rish', ['view', 'id' => $order->id], ['class' => 'btn btn-sm btn-outline-primary']) ?>
+                                <?= Html::a(Yii::t('app', 'Ko\'rish'), ['view', 'id' => $order->id], ['class' => 'btn btn-sm btn-outline-primary']) ?>
                             </td>
                         </tr>
                     <?php endforeach; ?>

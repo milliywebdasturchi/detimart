@@ -29,7 +29,7 @@ if (!Yii::$app->user->isGuest) {
         <?= Html::hiddenInput('productId', (string) $product->id) ?>
         <?= Html::submitButton('<i class="bi ' . ($inWishlist ? 'bi-heart-fill' : 'bi-heart') . '"></i>', [
             'class' => 'btn btn-sm btn-light border',
-            'title' => 'Sevimlilar',
+            'title' => Yii::t('app', 'Sevimlilar'),
             'encode' => false,
         ]) ?>
         <?= Html::endForm() ?>
@@ -37,14 +37,14 @@ if (!Yii::$app->user->isGuest) {
         <?= Html::hiddenInput('productId', (string) $product->id) ?>
         <?= Html::submitButton('<i class="bi ' . ($inCompare ? 'bi-check-square-fill' : 'bi-arrow-left-right') . '"></i>', [
             'class' => 'btn btn-sm btn-light border',
-            'title' => 'Solishtirish',
+            'title' => Yii::t('app', 'Solishtirish'),
             'encode' => false,
         ]) ?>
         <?= Html::endForm() ?>
     </div>
     <a href="<?= Url::to($url) ?>" class="product-card-image">
         <?php if ($hasSale): ?>
-            <span class="badge text-bg-danger position-absolute" style="top: .5rem; left: .5rem; z-index: 2;">Chegirma</span>
+            <span class="badge text-bg-danger position-absolute" style="top: .5rem; left: .5rem; z-index: 2;"><?= Yii::t('app', 'Chegirma') ?></span>
         <?php endif; ?>
         <?php if ($image !== null): ?>
             <img src="<?= Html::encode($image) ?>" alt="<?= Html::encode($product->name) ?>">
@@ -59,9 +59,9 @@ if (!Yii::$app->user->isGuest) {
         <?= Html::a(Html::encode($product->name), $url, ['class' => 'product-card-name']) ?>
         <div class="product-card-price">
             <?php if ($minPrice !== null): ?>
-                <?= Html::encode(number_format((float) $minPrice, 0, '.', ' ')) ?> so'm
+                <?= Html::encode(number_format((float) $minPrice, 0, '.', ' ')) ?> <?= Yii::t('app', 'so\'m') ?>
             <?php else: ?>
-                <span class="text-body-secondary small fw-normal">Mavjud emas</span>
+                <span class="text-body-secondary small fw-normal"><?= Yii::t('app', 'Mavjud emas') ?></span>
             <?php endif; ?>
         </div>
     </div>

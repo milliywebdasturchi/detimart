@@ -41,7 +41,7 @@ final class PhoneAuthService extends Service
         if (!$this->otpService->verifyCode($phone, $code)) {
             $this->loginHistoryService->record(null, $phone, null, false);
 
-            throw new ValidationException('Kod noto\'g\'ri yoki muddati tugagan.');
+            throw new ValidationException(Yii::t('app', 'Kod noto\'g\'ri yoki muddati tugagan.'));
         }
 
         $user = $this->userRepository->findByPhone($phone);

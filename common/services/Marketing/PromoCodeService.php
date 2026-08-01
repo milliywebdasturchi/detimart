@@ -9,6 +9,7 @@ use common\models\PromoCode;
 use common\models\PromoCodeUsage;
 use common\repositories\PromoCodeRepository;
 use common\services\Service;
+use Yii;
 
 final class PromoCodeService extends Service
 {
@@ -24,18 +25,17 @@ final class PromoCodeService extends Service
         $promo = $this->promoCodeRepository->findByCode($code);
 
         if ($promo === null) {
-            throw new DomainException('Promo kod topilmadi.');
+            throw new DomainException(Yii::t('app', 'Promo kod topilmadi.'));
         }
 
         if (!$promo->isCurrentlyValid()) {
-            throw new DomainException('Promo kod muddati tugagan yoki faol emas.');
+            throw new DomainException(Yii::t('app', 'Promo kod muddati tugagan yoki faol emas.'));
         }
 
         if ($orderTotal < (float) $promo->min_order_amount) {
-            throw new DomainException(sprintf(
-                'Ushbu promo kod uchun buyurtma summasi kamida %s so\'m bo\'lishi kerak.',
-                number_format((float) $promo->min_order_amount, 0, '.', ' '),
-            ));
+            throw new DomainException(Yii::t('app', 'Ushbu promo kod uchun buyurtma summasi kamida {amount} so\'m bo\'lishi kerak.', [
+                'amount' => number_format((float) $promo->min_order_amount, 0, '.', ' '),
+            ]));
         }
 
         return $promo;

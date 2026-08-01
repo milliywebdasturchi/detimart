@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace frontend\models;
 
+use Yii;
 use yii\base\Model;
 
 final class AddressForm extends Model
@@ -26,7 +27,7 @@ final class AddressForm extends Model
             [['fullName', 'phone', 'region', 'addressLine'], 'required'],
             ['title', 'string', 'max' => 255],
             ['fullName', 'string', 'max' => 255],
-            ['phone', 'match', 'pattern' => '/^998[0-9]{9}$/', 'message' => 'Telefon raqami noto\'g\'ri. Namuna: 998901234567'],
+            ['phone', 'match', 'pattern' => '/^998[0-9]{9}$/', 'message' => Yii::t('app', 'Telefon raqami noto\'g\'ri. Namuna: 998901234567')],
             ['region', 'string', 'max' => 255],
             ['addressLine', 'string'],
             ['isDefault', 'boolean'],
@@ -36,12 +37,12 @@ final class AddressForm extends Model
     public function attributeLabels(): array
     {
         return [
-            'title' => 'Nomi (masalan: Uy, Ish)',
-            'fullName' => 'F.I.Sh.',
-            'phone' => 'Telefon raqami',
-            'region' => 'Viloyat / shahar',
-            'addressLine' => 'Manzil',
-            'isDefault' => 'Asosiy manzil sifatida belgilash',
+            'title' => Yii::t('app', 'Nomi (masalan: Uy, Ish)'),
+            'fullName' => Yii::t('app', 'F.I.Sh.'),
+            'phone' => Yii::t('app', 'Telefon raqami'),
+            'region' => Yii::t('app', 'Viloyat / shahar'),
+            'addressLine' => Yii::t('app', 'Manzil'),
+            'isDefault' => Yii::t('app', 'Asosiy manzil sifatida belgilash'),
         ];
     }
 }

@@ -9,8 +9,8 @@ declare(strict_types=1);
 
 use yii\helpers\Html;
 
-$this->title = 'DETIMART.UZ — Bolalar kiyim-kechagi va parfyumeriyasi';
-$this->params['meta_description'] = 'DETIMART.UZ — O\'zbekiston bo\'ylab bolalar kiyim-kechaklari va parfyumeriya mahsulotlarini onlayn xarid qiling.';
+$this->title = 'DETIMART.UZ — ' . Yii::t('app', 'Bolalar kiyim-kechagi va parfyumeriyasi');
+$this->params['meta_description'] = 'DETIMART.UZ — ' . Yii::t('app', 'O\'zbekiston bo\'ylab bolalar kiyim-kechaklari va parfyumeriya mahsulotlarini onlayn xarid qiling.');
 ?>
 <div class="site-index">
 
@@ -43,11 +43,11 @@ $this->params['meta_description'] = 'DETIMART.UZ — O\'zbekiston bo\'ylab bolal
     <div class="shop-hero p-4 p-lg-5 mb-4">
         <div class="row align-items-center position-relative">
             <div class="col-lg-8">
-                <h1 class="display-5 fw-bold mb-3">Farzandingiz uchun <span>did bilan</span> tanlangan kiyimlar</h1>
+                <h1 class="display-5 fw-bold mb-3"><?= Yii::t('app', 'Farzandingiz uchun') ?> <span><?= Yii::t('app', 'did bilan') ?></span> <?= Yii::t('app', 'tanlangan kiyimlar') ?></h1>
                 <p class="lead opacity-75 mb-4" style="max-width: 520px;">
-                    Bolalar kiyim-kechagi va parfyumeriya mahsulotlari — bir joyda, qulay va ishonchli.
+                    <?= Yii::t('app', 'Bolalar kiyim-kechagi va parfyumeriya mahsulotlari — bir joyda, qulay va ishonchli.') ?>
                 </p>
-                <?= Html::a('Xarid qilishni boshlash', ['/site/search'], ['class' => 'btn btn-lg', 'style' => 'background:var(--dm-pink);color:#fff;']) ?>
+                <?= Html::a(Yii::t('app', 'Xarid qilishni boshlash'), ['/site/search'], ['class' => 'btn btn-lg', 'style' => 'background:var(--dm-pink);color:#fff;']) ?>
             </div>
         </div>
     </div>
@@ -57,8 +57,8 @@ $this->params['meta_description'] = 'DETIMART.UZ — O\'zbekiston bo\'ylab bolal
             <div class="shop-feature">
                 <div class="shop-feature-icon"><i class="bi bi-truck"></i></div>
                 <div>
-                    <div class="fw-bold">Tez yetkazib berish</div>
-                    <div class="small text-body-secondary">O'zbekiston bo'ylab</div>
+                    <div class="fw-bold"><?= Yii::t('app', 'Tez yetkazib berish') ?></div>
+                    <div class="small text-body-secondary"><?= Yii::t('app', 'O\'zbekiston bo\'ylab') ?></div>
                 </div>
             </div>
         </div>
@@ -66,8 +66,8 @@ $this->params['meta_description'] = 'DETIMART.UZ — O\'zbekiston bo\'ylab bolal
             <div class="shop-feature">
                 <div class="shop-feature-icon"><i class="bi bi-credit-card"></i></div>
                 <div>
-                    <div class="fw-bold">Qulay to'lov</div>
-                    <div class="small text-body-secondary">Click, Payme yoki naqd</div>
+                    <div class="fw-bold"><?= Yii::t('app', 'Qulay to\'lov') ?></div>
+                    <div class="small text-body-secondary"><?= Yii::t('app', 'Click, Payme yoki naqd') ?></div>
                 </div>
             </div>
         </div>
@@ -75,8 +75,8 @@ $this->params['meta_description'] = 'DETIMART.UZ — O\'zbekiston bo\'ylab bolal
             <div class="shop-feature">
                 <div class="shop-feature-icon"><i class="bi bi-headset"></i></div>
                 <div>
-                    <div class="fw-bold">Onlayn qo'llab-quvvatlash</div>
-                    <div class="small text-body-secondary">Savollaringizga javob beramiz</div>
+                    <div class="fw-bold"><?= Yii::t('app', 'Onlayn qo\'llab-quvvatlash') ?></div>
+                    <div class="small text-body-secondary"><?= Yii::t('app', 'Savollaringizga javob beramiz') ?></div>
                 </div>
             </div>
         </div>
@@ -85,7 +85,7 @@ $this->params['meta_description'] = 'DETIMART.UZ — O\'zbekiston bo\'ylab bolal
     <?php if ($latestProducts !== []): ?>
         <div class="shop-section">
             <div class="shop-ribbon">
-                <h2>Yangi mahsulotlar</h2>
+                <h2><?= Yii::t('app', 'Yangi mahsulotlar') ?></h2>
             </div>
             <div class="p-3">
                 <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
@@ -101,7 +101,7 @@ $this->params['meta_description'] = 'DETIMART.UZ — O\'zbekiston bo\'ylab bolal
         <div class="shop-section">
             <div class="shop-ribbon">
                 <h2><?= Html::encode($section['category']->name) ?></h2>
-                <?= Html::a('Barchasini ko\'rish &rarr;', ['/category/view', 'slug' => $section['category']->slug], ['encode' => false]) ?>
+                <?= Html::a(Yii::t('app', 'Barchasini ko\'rish') . ' &rarr;', ['/category/view', 'slug' => $section['category']->slug], ['encode' => false]) ?>
             </div>
             <div class="p-3">
                 <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3">
@@ -116,7 +116,7 @@ $this->params['meta_description'] = 'DETIMART.UZ — O\'zbekiston bo\'ylab bolal
     <?php if ($latestProducts === [] && $categorySections === []): ?>
         <div class="text-center text-body-secondary py-5">
             <i class="bi bi-box-seam fs-1 d-block mb-2"></i>
-            Tez orada yangi mahsulotlar qo'shiladi.
+            <?= Yii::t('app', 'Tez orada yangi mahsulotlar qo\'shiladi.') ?>
         </div>
     <?php endif; ?>
 

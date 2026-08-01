@@ -9,7 +9,7 @@ declare(strict_types=1);
 use yii\bootstrap5\ActiveForm;
 use yii\helpers\Html;
 
-$this->title = 'Manzillarim';
+$this->title = Yii::t('app', 'Manzillarim');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="address-index">
@@ -19,7 +19,7 @@ $this->params['breadcrumbs'][] = $this->title;
     <div class="row g-4">
         <div class="col-lg-7">
             <?php if ($addresses === []): ?>
-                <p class="text-body-secondary">Hozircha saqlangan manzillaringiz yo'q.</p>
+                <p class="text-body-secondary"><?= Yii::t('app', 'Hozircha saqlangan manzillaringiz yo\'q.') ?></p>
             <?php else: ?>
                 <?php foreach ($addresses as $address): ?>
                     <div class="card mb-3">
@@ -33,17 +33,17 @@ $this->params['breadcrumbs'][] = $this->title;
                                     <div class="small text-body-secondary"><?= Html::encode($address->region) ?>, <?= Html::encode($address->address_line) ?></div>
                                 </div>
                                 <?php if ($address->is_default): ?>
-                                    <span class="badge text-bg-success">Asosiy</span>
+                                    <span class="badge text-bg-success"><?= Yii::t('app', 'Asosiy') ?></span>
                                 <?php endif; ?>
                             </div>
                             <div class="d-flex gap-2 mt-3">
                                 <?php if (!$address->is_default): ?>
                                     <?= Html::beginForm(['set-default', 'id' => $address->id], 'post', ['class' => 'd-inline']) ?>
-                                    <?= Html::submitButton('Asosiy qilish', ['class' => 'btn btn-sm btn-outline-primary']) ?>
+                                    <?= Html::submitButton(Yii::t('app', 'Asosiy qilish'), ['class' => 'btn btn-sm btn-outline-primary']) ?>
                                     <?= Html::endForm() ?>
                                 <?php endif; ?>
                                 <?= Html::beginForm(['delete', 'id' => $address->id], 'post', ['class' => 'd-inline']) ?>
-                                <?= Html::submitButton('O\'chirish', ['class' => 'btn btn-sm btn-outline-danger']) ?>
+                                <?= Html::submitButton(Yii::t('app', 'O\'chirish'), ['class' => 'btn btn-sm btn-outline-danger']) ?>
                                 <?= Html::endForm() ?>
                             </div>
                         </div>
@@ -54,7 +54,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
         <div class="col-lg-5">
             <div class="card">
-                <div class="card-header"><strong>Yangi manzil qo'shish</strong></div>
+                <div class="card-header"><strong><?= Yii::t('app', 'Yangi manzil qo\'shish') ?></strong></div>
                 <div class="card-body">
                     <?php $form = ActiveForm::begin(['action' => ['create']]); ?>
                     <?= $form->field($model, 'title')->textInput(['maxlength' => 255]) ?>
@@ -63,7 +63,7 @@ $this->params['breadcrumbs'][] = $this->title;
                     <?= $form->field($model, 'region')->textInput(['maxlength' => 255]) ?>
                     <?= $form->field($model, 'addressLine')->textarea(['rows' => 2]) ?>
                     <?= $form->field($model, 'isDefault')->checkbox() ?>
-                    <?= Html::submitButton('Qo\'shish', ['class' => 'btn btn-primary w-100']) ?>
+                    <?= Html::submitButton(Yii::t('app', 'Qo\'shish'), ['class' => 'btn btn-primary w-100']) ?>
                     <?php ActiveForm::end(); ?>
                 </div>
             </div>

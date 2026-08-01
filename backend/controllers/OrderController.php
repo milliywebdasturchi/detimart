@@ -65,13 +65,13 @@ final class OrderController extends Controller
         $comment = trim((string) Yii::$app->request->post('comment', ''));
 
         if (!in_array($newStatus, Order::statusList(), true)) {
-            Yii::$app->session->setFlash('error', 'Noto\'g\'ri holat tanlandi.');
+            Yii::$app->session->setFlash('error', Yii::t('app', 'Noto\'g\'ri holat tanlandi.'));
 
             return $this->redirect(['view', 'id' => $id]);
         }
 
         $this->orderStatusService->changeStatus($order, $newStatus, $comment, (int) Yii::$app->user->id);
-        Yii::$app->session->setFlash('success', 'Buyurtma holati yangilandi.');
+        Yii::$app->session->setFlash('success', Yii::t('app', 'Buyurtma holati yangilandi.'));
 
         return $this->redirect(['view', 'id' => $id]);
     }
@@ -81,7 +81,7 @@ final class OrderController extends Controller
         $model = $this->orderRepository->findById($id);
 
         if ($model === null) {
-            throw new NotFoundHttpException('Buyurtma topilmadi.');
+            throw new NotFoundHttpException(Yii::t('app', 'Buyurtma topilmadi.'));
         }
 
         return $model;

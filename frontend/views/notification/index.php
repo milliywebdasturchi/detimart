@@ -7,7 +7,7 @@ declare(strict_types=1);
 
 use yii\helpers\Html;
 
-$this->title = 'Bildirishnomalar';
+$this->title = Yii::t('app', 'Bildirishnomalar');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="notification-index">
@@ -17,13 +17,13 @@ $this->params['breadcrumbs'][] = $this->title;
     <?php if ($notifications !== []): ?>
         <div class="d-flex justify-content-end mb-2">
             <?= Html::beginForm(['mark-all-read'], 'post') ?>
-            <?= Html::submitButton('Barchasini o\'qilgan deb belgilash', ['class' => 'btn btn-sm btn-outline-secondary']) ?>
+            <?= Html::submitButton(Yii::t('app', 'Barchasini o\'qilgan deb belgilash'), ['class' => 'btn btn-sm btn-outline-secondary']) ?>
             <?= Html::endForm() ?>
         </div>
     <?php endif; ?>
 
     <?php if ($notifications === []): ?>
-        <p class="text-body-secondary">Hozircha bildirishnomalar yo'q.</p>
+        <p class="text-body-secondary"><?= Yii::t('app', 'Hozircha bildirishnomalar yo\'q.') ?></p>
     <?php else: ?>
         <div class="list-group">
             <?php foreach ($notifications as $notification): ?>
@@ -36,7 +36,7 @@ $this->params['breadcrumbs'][] = $this->title;
                         </div>
                         <?php if (!$notification->is_read): ?>
                             <?= Html::beginForm(['mark-read', 'id' => $notification->id], 'post') ?>
-                            <?= Html::submitButton('O\'qilgan deb belgilash', ['class' => 'btn btn-sm btn-outline-primary text-nowrap']) ?>
+                            <?= Html::submitButton(Yii::t('app', 'O\'qilgan deb belgilash'), ['class' => 'btn btn-sm btn-outline-primary text-nowrap']) ?>
                             <?= Html::endForm() ?>
                         <?php endif; ?>
                     </div>

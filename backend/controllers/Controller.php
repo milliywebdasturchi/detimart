@@ -8,12 +8,19 @@ use yii\filters\AccessControl;
 use yii\web\Controller as BaseController;
 
 /**
- * Base controller for the backend application: every action requires the `accessBackend`
- * RBAC permission by default. Controllers with public actions (e.g. the login page) override
- * {@see behaviors()} to allow them explicitly.
+ * Base controller for the backend application: every action requires an RBAC permission —
+ * `accessBackend` by default, or a more specific module permission returned by
+ * {@see requiredPermission()} for controllers that manage a restricted module (only admin+ can
+ * manage the catalog, only superadmin can manage users, etc). Controllers with public actions
+ * (e.g. the login page) override {@see behaviors()} to allow them explicitly.
  */
 abstract class Controller extends BaseController
 {
+    protected function requiredPermission(): string
+    {
+        return 'accessBackend';
+    }
+
     public function behaviors(): array
     {
         return [
@@ -22,7 +29,7 @@ abstract class Controller extends BaseController
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['accessBackend'],
+                        'roles' => [$this->requiredPermission()],
                     ],
                 ],
             ],

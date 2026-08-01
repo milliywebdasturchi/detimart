@@ -7,12 +7,16 @@ namespace common\services\Catalog;
 use common\models\ProductVariant;
 use common\repositories\ProductVariantRepository;
 use common\services\Service;
+use common\services\Warehouse\PriceHistoryService;
+use common\services\Warehouse\StockMovementService;
 use Yii;
 
 final class ProductVariantService extends Service
 {
     public function __construct(
         private readonly ProductVariantRepository $productVariantRepository,
+        private readonly StockMovementService $stockMovementService,
+        private readonly PriceHistoryService $priceHistoryService,
         $config = [],
     ) {
         parent::__construct($config);
@@ -21,11 +25,14 @@ final class ProductVariantService extends Service
     /**
      * @param int[] $attributeValueIds
      */
-    public function save(ProductVariant $variant, array $attributeValueIds): bool
+    public function save(ProductVariant $variant, array $attributeValueIds, ?int $actorId): bool
     {
         if (!$variant->validate()) {
             return false;
         }
+
+        $isNewRecord = $variant->isNewRecord;
+        $oldPrice = $isNewRecord ? null : $variant->getOldAttribute('price');
 
         $transaction = Yii::$app->db->beginTransaction();
 
@@ -43,6 +50,12 @@ final class ProductVariantService extends Service
             $transaction->rollBack();
 
             throw $e;
+        }
+
+        if ($isNewRecord) {
+            $this->stockMovementService->recordInitial($variant, $variant->stock_quantity, $actorId);
+        } elseif ($oldPrice !== null) {
+            $this->priceHistoryService->recordIfChanged($variant, (string) $oldPrice, $actorId);
         }
 
         return true;

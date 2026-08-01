@@ -8,6 +8,8 @@ use common\models\LoginForm;
 use common\repositories\BrandRepository;
 use common\repositories\CategoryRepository;
 use common\repositories\ProductRepository;
+use common\services\Admin\DashboardService;
+use common\services\Auth\LoginHistoryService;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
@@ -25,6 +27,8 @@ class SiteController extends Controller
         private readonly ProductRepository $productRepository,
         private readonly CategoryRepository $categoryRepository,
         private readonly BrandRepository $brandRepository,
+        private readonly LoginHistoryService $loginHistoryService,
+        private readonly DashboardService $dashboardService,
         $config = [],
     ) {
         parent::__construct($id, $module, $config);
@@ -82,6 +86,9 @@ class SiteController extends Controller
             'productCount' => $this->productRepository->count(),
             'categoryCount' => $this->categoryRepository->count(),
             'brandCount' => $this->brandRepository->count(),
+            'orderStats' => $this->dashboardService->getOrderStats(),
+            'recentOrders' => $this->dashboardService->getRecentOrders(),
+            'lowStockVariants' => $this->dashboardService->getLowStockVariants(),
         ]);
     }
 
@@ -99,8 +106,14 @@ class SiteController extends Controller
         $this->layout = 'blank';
 
         $model = new LoginForm();
-        if ($model->load(Yii::$app->request->post()) && $model->login()) {
-            return $this->goBack();
+        if ($model->load(Yii::$app->request->post())) {
+            if ($model->login()) {
+                $this->loginHistoryService->record((int) Yii::$app->user->id, null, $model->username, true);
+
+                return $this->goBack();
+            }
+
+            $this->loginHistoryService->record(null, null, $model->username, false);
         }
 
         $model->password = '';

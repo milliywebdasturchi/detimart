@@ -10,12 +10,14 @@ use common\models\OrderStatusHistory;
 use common\models\ProductVariant;
 use common\services\Customer\NotificationService;
 use common\services\Service;
+use common\services\Warehouse\StockMovementService;
 use Yii;
 
 final class OrderStatusService extends Service
 {
     public function __construct(
         private readonly NotificationService $notificationService,
+        private readonly StockMovementService $stockMovementService,
         $config = [],
     ) {
         parent::__construct($config);
@@ -44,7 +46,7 @@ final class OrderStatusService extends Service
             $becameCancelled = $newStatus === Order::STATUS_CANCELLED && $previousStatus !== Order::STATUS_CANCELLED;
 
             if ($becameCancelled) {
-                $this->restockItems($order);
+                $this->restockItems($order, $actorUserId);
             }
 
             $transaction->commit();
@@ -64,7 +66,7 @@ final class OrderStatusService extends Service
         }
     }
 
-    private function restockItems(Order $order): void
+    private function restockItems(Order $order, ?int $actorUserId): void
     {
         foreach ($order->items as $item) {
             if ($item->product_variant_id === null) {
@@ -72,7 +74,12 @@ final class OrderStatusService extends Service
             }
 
             $variant = ProductVariant::findOne($item->product_variant_id);
-            $variant?->updateCounters(['stock_quantity' => $item->quantity]);
+
+            if ($variant === null) {
+                continue;
+            }
+
+            $this->stockMovementService->recordCancellationRestock($variant, $item->quantity, (int) $order->id, $actorUserId);
         }
     }
 }

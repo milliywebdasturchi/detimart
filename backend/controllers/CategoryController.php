@@ -25,6 +25,11 @@ final class CategoryController extends Controller
         parent::__construct($id, $module, $config);
     }
 
+    protected function requiredPermission(): string
+    {
+        return 'manageCatalog';
+    }
+
     public function behaviors(): array
     {
         return [

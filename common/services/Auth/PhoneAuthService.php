@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace common\services\Auth;
 
 use common\exceptions\ValidationException;
-use common\models\LoginHistory;
 use common\models\User;
 use common\repositories\UserRepository;
 use common\services\Service;
@@ -26,6 +25,7 @@ final class PhoneAuthService extends Service
         private readonly OtpService $otpService,
         private readonly UserRepository $userRepository,
         private readonly CartService $cartService,
+        private readonly LoginHistoryService $loginHistoryService,
         $config = [],
     ) {
         parent::__construct($config);
@@ -39,7 +39,7 @@ final class PhoneAuthService extends Service
     public function loginByCode(string $phone, string $code): User
     {
         if (!$this->otpService->verifyCode($phone, $code)) {
-            $this->recordLoginHistory(null, $phone, false);
+            $this->loginHistoryService->record(null, $phone, null, false);
 
             throw new ValidationException('Kod noto\'g\'ri yoki muddati tugagan.');
         }
@@ -61,28 +61,12 @@ final class PhoneAuthService extends Service
         }
 
         Yii::$app->user->login($user);
-        $this->recordLoginHistory($user->getId(), $phone, true);
+        $this->loginHistoryService->record($user->getId(), $phone, null, true);
 
         if ($guestSessionId !== null) {
             $this->cartService->mergeGuestCartIntoUser($guestSessionId, $user->getId());
         }
 
         return $user;
-    }
-
-    private function recordLoginHistory(?int $userId, string $phone, bool $success): void
-    {
-        if (!Yii::$app instanceof WebApplication) {
-            return;
-        }
-
-        $history = new LoginHistory();
-        $history->user_id = $userId;
-        $history->phone = $phone;
-        $history->ip = Yii::$app->request->userIP ?? '0.0.0.0';
-        $history->user_agent = Yii::$app->request->userAgent;
-        $history->is_success = $success;
-        $history->created_at = time();
-        $history->save(false);
     }
 }

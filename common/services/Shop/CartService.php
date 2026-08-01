@@ -59,7 +59,7 @@ final class CartService extends Service
         }
 
         $item->quantity = $newQuantity;
-        $item->price = $variant->price;
+        $item->price = $variant->getEffectivePrice();
         $item->save(false);
 
         return $item;

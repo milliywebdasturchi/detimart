@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace frontend\controllers;
 
+use common\models\Banner;
 use common\models\LoginForm;
+use common\repositories\BannerRepository;
 use common\repositories\CategoryRepository;
 use common\repositories\ProductRepository;
 use frontend\models\ContactForm;
@@ -35,6 +37,7 @@ class SiteController extends Controller
         private readonly MailerInterface $mailer,
         private readonly ProductRepository $productRepository,
         private readonly CategoryRepository $categoryRepository,
+        private readonly BannerRepository $bannerRepository,
         $config = [],
     ) {
         parent::__construct($id, $module, $config);
@@ -107,6 +110,7 @@ class SiteController extends Controller
         return $this->render('index', [
             'latestProducts' => $this->productRepository->findLatestActive(8),
             'categorySections' => $categorySections,
+            'banners' => $this->bannerRepository->findActiveByPosition(Banner::POSITION_HOME_SLIDER),
         ]);
     }
 

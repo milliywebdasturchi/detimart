@@ -12,6 +12,7 @@ use yii\helpers\Url;
 $minPrice = $product->getMinPrice();
 $image = $product->getMainImage();
 $url = ['/product/view', 'slug' => $product->slug];
+$hasSale = $product->hasActiveSale();
 
 $inWishlist = false;
 $inCompare = false;
@@ -42,6 +43,9 @@ if (!Yii::$app->user->isGuest) {
         <?= Html::endForm() ?>
     </div>
     <a href="<?= Url::to($url) ?>" class="product-card-image">
+        <?php if ($hasSale): ?>
+            <span class="badge text-bg-danger position-absolute" style="top: .5rem; left: .5rem; z-index: 2;">Chegirma</span>
+        <?php endif; ?>
         <?php if ($image !== null): ?>
             <img src="<?= Html::encode($image) ?>" alt="<?= Html::encode($product->name) ?>">
         <?php else: ?>

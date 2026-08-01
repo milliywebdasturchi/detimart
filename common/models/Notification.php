@@ -19,6 +19,7 @@ class Notification extends ActiveRecord
 {
     public const TYPE_ORDER = 'order';
     public const TYPE_PAYMENT = 'payment';
+    public const TYPE_ANNOUNCEMENT = 'announcement';
 
     public static function tableName(): string
     {

@@ -6,6 +6,7 @@ namespace backend\controllers;
 
 use common\models\ProductVariant;
 use common\repositories\AttributeRepository;
+use common\repositories\PriceHistoryRepository;
 use common\repositories\ProductRepository;
 use common\repositories\ProductVariantRepository;
 use common\services\Catalog\ProductVariantService;
@@ -23,9 +24,15 @@ final class ProductVariantController extends Controller
         private readonly ProductRepository $productRepository,
         private readonly AttributeRepository $attributeRepository,
         private readonly ProductVariantService $productVariantService,
+        private readonly PriceHistoryRepository $priceHistoryRepository,
         $config = [],
     ) {
         parent::__construct($id, $module, $config);
+    }
+
+    protected function requiredPermission(): string
+    {
+        return 'manageCatalog';
     }
 
     public function behaviors(): array
@@ -84,6 +91,7 @@ final class ProductVariantController extends Controller
             'product' => $product,
             'attributes' => $this->attributeRepository->findAllWithValues(),
             'selectedValueIds' => $selectedValueIds,
+            'priceHistory' => $this->priceHistoryRepository->findByVariant((int) $model->id),
         ]);
     }
 
@@ -103,7 +111,22 @@ final class ProductVariantController extends Controller
         $post = Yii::$app->request->post();
         $valueIds = array_map('intval', (array) ($post['attributeValueIds'] ?? []));
 
-        return $this->productVariantService->save($model, $valueIds);
+        $variantPost = (array) ($post['ProductVariant'] ?? []);
+        $model->sale_starts_at = $this->parseDateTimeLocal($variantPost['sale_starts_at'] ?? null);
+        $model->sale_ends_at = $this->parseDateTimeLocal($variantPost['sale_ends_at'] ?? null);
+
+        return $this->productVariantService->save($model, $valueIds, (int) Yii::$app->user->id);
+    }
+
+    private function parseDateTimeLocal(?string $value): ?int
+    {
+        if ($value === null || $value === '') {
+            return null;
+        }
+
+        $timestamp = strtotime($value);
+
+        return $timestamp !== false ? $timestamp : null;
     }
 
     private function findModel(int $id): ProductVariant

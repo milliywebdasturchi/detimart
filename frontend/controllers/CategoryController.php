@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace frontend\controllers;
 
+use common\models\Banner;
 use common\models\Category;
+use common\repositories\BannerRepository;
 use common\repositories\CategoryRepository;
 use common\repositories\ProductRepository;
 use yii\data\Pagination;
@@ -20,6 +22,7 @@ final class CategoryController extends Controller
         $module,
         private readonly CategoryRepository $categoryRepository,
         private readonly ProductRepository $productRepository,
+        private readonly BannerRepository $bannerRepository,
         $config = [],
     ) {
         parent::__construct($id, $module, $config);
@@ -48,6 +51,7 @@ final class CategoryController extends Controller
             'category' => $category,
             'products' => $products,
             'pagination' => $pagination,
+            'banners' => $this->bannerRepository->findActiveByPosition(Banner::POSITION_CATEGORY_TOP),
         ]);
     }
 }

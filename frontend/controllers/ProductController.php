@@ -6,6 +6,8 @@ namespace frontend\controllers;
 
 use common\models\Product;
 use common\repositories\ProductRepository;
+use common\repositories\ReviewRepository;
+use Yii;
 use yii\web\Controller;
 use yii\web\NotFoundHttpException;
 
@@ -15,6 +17,7 @@ final class ProductController extends Controller
         $id,
         $module,
         private readonly ProductRepository $productRepository,
+        private readonly ReviewRepository $reviewRepository,
         $config = [],
     ) {
         parent::__construct($id, $module, $config);
@@ -28,8 +31,16 @@ final class ProductController extends Controller
             throw new NotFoundHttpException('Mahsulot topilmadi.');
         }
 
+        $ownReview = !Yii::$app->user->isGuest
+            ? $this->reviewRepository->findByUserAndProduct((int) Yii::$app->user->id, (int) $product->id)
+            : null;
+
         return $this->render('view', [
             'product' => $product,
+            'reviews' => $this->reviewRepository->findApprovedByProduct((int) $product->id),
+            'averageRating' => $this->reviewRepository->averageRatingByProduct((int) $product->id),
+            'reviewCount' => $this->reviewRepository->countApprovedByProduct((int) $product->id),
+            'ownReview' => $ownReview,
         ]);
     }
 }

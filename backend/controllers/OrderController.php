@@ -24,6 +24,11 @@ final class OrderController extends Controller
         parent::__construct($id, $module, $config);
     }
 
+    protected function requiredPermission(): string
+    {
+        return 'manageOrders';
+    }
+
     public function behaviors(): array
     {
         return [

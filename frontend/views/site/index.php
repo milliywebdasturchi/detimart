@@ -5,6 +5,7 @@ declare(strict_types=1);
 /** @var yii\web\View $this */
 /** @var common\models\Product[] $latestProducts */
 /** @var array<int, array{category: common\models\Category, products: common\models\Product[]}> $categorySections */
+/** @var common\models\Banner[] $banners */
 
 use yii\helpers\Html;
 
@@ -12,6 +13,32 @@ $this->title = 'DETIMART.UZ — Bolalar kiyim-kechagi va parfyumeriyasi';
 $this->params['meta_description'] = 'DETIMART.UZ — O\'zbekiston bo\'ylab bolalar kiyim-kechaklari va parfyumeriya mahsulotlarini onlayn xarid qiling.';
 ?>
 <div class="site-index">
+
+    <?php if ($banners !== []): ?>
+        <div id="homeBannerCarousel" class="carousel slide mb-4" data-bs-ride="carousel">
+            <div class="carousel-inner rounded">
+                <?php foreach ($banners as $index => $banner): ?>
+                    <div class="carousel-item<?= $index === 0 ? ' active' : '' ?>">
+                        <?php if ($banner->url !== null && $banner->url !== ''): ?>
+                            <a href="<?= Html::encode($banner->url) ?>">
+                                <img src="<?= Html::encode($banner->image) ?>" class="d-block w-100" alt="<?= Html::encode($banner->title) ?>">
+                            </a>
+                        <?php else: ?>
+                            <img src="<?= Html::encode($banner->image) ?>" class="d-block w-100" alt="<?= Html::encode($banner->title) ?>">
+                        <?php endif; ?>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+            <?php if (count($banners) > 1): ?>
+                <button class="carousel-control-prev" type="button" data-bs-target="#homeBannerCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#homeBannerCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                </button>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
 
     <div class="shop-hero p-4 p-lg-5 mb-4">
         <div class="row align-items-center position-relative">

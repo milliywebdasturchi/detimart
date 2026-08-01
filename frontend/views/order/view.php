@@ -65,9 +65,21 @@ $paymentLabels = [
                         </tbody>
                     </table>
                 </div>
-                <div class="card-footer d-flex justify-content-between fw-bold">
-                    <span>Jami</span>
-                    <span><?= Html::encode(number_format((float) $order->total, 0, '.', ' ')) ?> so'm</span>
+                <div class="card-footer">
+                    <?php if ((float) $order->discount_amount > 0): ?>
+                        <div class="d-flex justify-content-between small text-body-secondary mb-1">
+                            <span>Mahsulotlar</span>
+                            <span><?= Html::encode(number_format((float) $order->items_total, 0, '.', ' ')) ?> so'm</span>
+                        </div>
+                        <div class="d-flex justify-content-between small text-success mb-1">
+                            <span>Chegirma<?= $order->promo_code !== null ? ' (' . Html::encode($order->promo_code) . ')' : '' ?></span>
+                            <span>-<?= Html::encode(number_format((float) $order->discount_amount, 0, '.', ' ')) ?> so'm</span>
+                        </div>
+                    <?php endif; ?>
+                    <div class="d-flex justify-content-between fw-bold">
+                        <span>Jami</span>
+                        <span><?= Html::encode(number_format((float) $order->total, 0, '.', ' ')) ?> so'm</span>
+                    </div>
                 </div>
             </div>
         </div>

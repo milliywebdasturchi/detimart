@@ -38,6 +38,22 @@ $isActive = static fn (string $route): string => $currentRoute === $route ? ' ac
                         ['class' => 'nav-link' . $isActive('order'), 'encode' => false],
                     ) ?>
                 </li>
+                <li class="nav-item">
+                    <?= Html::a(
+                        '<i class="nav-icon bi bi-boxes"></i><p>Ombor</p>',
+                        ['/warehouse/index'],
+                        ['class' => 'nav-link' . $isActive('warehouse'), 'encode' => false],
+                    ) ?>
+                </li>
+                <?php if (Yii::$app->user->can('manageReports')): ?>
+                    <li class="nav-item">
+                        <?= Html::a(
+                            '<i class="nav-icon bi bi-bar-chart"></i><p>Hisobotlar</p>',
+                            ['/report/sales'],
+                            ['class' => 'nav-link' . $isActive('report'), 'encode' => false],
+                        ) ?>
+                    </li>
+                <?php endif; ?>
 
                 <li class="nav-header">KATALOG</li>
 
@@ -64,11 +80,86 @@ $isActive = static fn (string $route): string => $currentRoute === $route ? ' ac
                 </li>
                 <li class="nav-item">
                     <?= Html::a(
+                        '<i class="nav-icon bi bi-star"></i><p>Sharhlar</p>',
+                        ['/review/index'],
+                        ['class' => 'nav-link' . $isActive('review'), 'encode' => false],
+                    ) ?>
+                </li>
+                <li class="nav-item">
+                    <?= Html::a(
                         '<i class="nav-icon bi bi-sliders"></i><p>Atributlar</p>',
                         ['/attribute-value/index'],
                         ['class' => 'nav-link' . $isActive('attribute-value'), 'encode' => false],
                     ) ?>
                 </li>
+
+                <?php if (Yii::$app->user->can('manageBlog')): ?>
+                    <li class="nav-header">KONTENT</li>
+
+                    <li class="nav-item">
+                        <?= Html::a(
+                            '<i class="nav-icon bi bi-newspaper"></i><p>Blog</p>',
+                            ['/blog/index'],
+                            ['class' => 'nav-link' . $isActive('blog'), 'encode' => false],
+                        ) ?>
+                    </li>
+                <?php endif; ?>
+
+                <?php if (Yii::$app->user->can('manageBanners') || Yii::$app->user->can('managePromoCodes')): ?>
+                    <li class="nav-header">MARKETING</li>
+
+                    <?php if (Yii::$app->user->can('manageBanners')): ?>
+                        <li class="nav-item">
+                            <?= Html::a(
+                                '<i class="nav-icon bi bi-image"></i><p>Bannerlar</p>',
+                                ['/banner/index'],
+                                ['class' => 'nav-link' . $isActive('banner'), 'encode' => false],
+                            ) ?>
+                        </li>
+                    <?php endif; ?>
+                    <?php if (Yii::$app->user->can('managePromoCodes')): ?>
+                        <li class="nav-item">
+                            <?= Html::a(
+                                '<i class="nav-icon bi bi-ticket-perforated"></i><p>Promo kodlar</p>',
+                                ['/promo-code/index'],
+                                ['class' => 'nav-link' . $isActive('promo-code'), 'encode' => false],
+                            ) ?>
+                        </li>
+                    <?php endif; ?>
+                <?php endif; ?>
+
+                <?php if (Yii::$app->user->can('manageUsers')): ?>
+                    <li class="nav-header">TIZIM</li>
+
+                    <li class="nav-item">
+                        <?= Html::a(
+                            '<i class="nav-icon bi bi-people"></i><p>Foydalanuvchilar</p>',
+                            ['/user/index'],
+                            ['class' => 'nav-link' . $isActive('user'), 'encode' => false],
+                        ) ?>
+                    </li>
+                    <li class="nav-item">
+                        <?= Html::a(
+                            '<i class="nav-icon bi bi-clock-history"></i><p>Kirishlar tarixi</p>',
+                            ['/login-history/index'],
+                            ['class' => 'nav-link' . $isActive('login-history'), 'encode' => false],
+                        ) ?>
+                    </li>
+                    <li class="nav-item">
+                        <?= Html::a(
+                            '<i class="nav-icon bi bi-journal-text"></i><p>Audit jurnali</p>',
+                            ['/audit-log/index'],
+                            ['class' => 'nav-link' . $isActive('audit-log'), 'encode' => false],
+                        ) ?>
+                    </li>
+                    <li class="nav-item">
+                        <?= Html::a(
+                            '<i class="nav-icon bi bi-megaphone"></i><p>Bildirishnoma yuborish</p>',
+                            ['/notification-broadcast/create'],
+                            ['class' => 'nav-link' . $isActive('notification-broadcast'), 'encode' => false],
+                        ) ?>
+                    </li>
+                <?php endif; ?>
             </ul>
         </nav>
     </div>

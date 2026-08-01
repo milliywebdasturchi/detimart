@@ -120,6 +120,9 @@ $accountLabel = $identity instanceof User ? ($identity->full_name ?? $identity->
                         <?= Html::a(Html::encode($category->name), ['/category/view', 'slug' => $category->slug], ['class' => 'nav-link']) ?>
                     </li>
                 <?php endforeach; ?>
+                <li class="nav-item">
+                    <?= Html::a('Blog', ['/blog/index'], ['class' => 'nav-link']) ?>
+                </li>
             </ul>
         </div>
     </div>

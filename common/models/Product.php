@@ -96,7 +96,7 @@ class Product extends ActiveRecord
 
         foreach ($this->variants as $variant) {
             if ($variant->status === ProductVariant::STATUS_ACTIVE) {
-                $prices[] = $variant->price;
+                $prices[] = (float) $variant->getEffectivePrice();
             }
         }
 
@@ -105,6 +105,17 @@ class Product extends ActiveRecord
         }
 
         return (string) min($prices);
+    }
+
+    public function hasActiveSale(): bool
+    {
+        foreach ($this->variants as $variant) {
+            if ($variant->status === ProductVariant::STATUS_ACTIVE && $variant->hasActiveSale()) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function getMainImage(): ?string

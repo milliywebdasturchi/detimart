@@ -38,4 +38,29 @@ final class ProductVariantRepository extends Repository
 
         return $query->exists();
     }
+
+    /**
+     * @return ProductVariant[]
+     */
+    public function findAllWithProduct(): array
+    {
+        return ProductVariant::find()
+            ->with('product')
+            ->orderBy(['product_id' => SORT_ASC, 'id' => SORT_ASC])
+            ->all();
+    }
+
+    /**
+     * @return ProductVariant[]
+     */
+    public function findLowStock(int $threshold, int $limit): array
+    {
+        return ProductVariant::find()
+            ->with('product')
+            ->where(['status' => ProductVariant::STATUS_ACTIVE])
+            ->andWhere(['<=', 'stock_quantity', $threshold])
+            ->orderBy(['stock_quantity' => SORT_ASC])
+            ->limit($limit)
+            ->all();
+    }
 }

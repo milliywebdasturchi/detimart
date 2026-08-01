@@ -25,6 +25,8 @@ final class CheckoutForm extends Model
 
     public bool $saveAddress = true;
 
+    public string $promoCode = '';
+
     public function rules(): array
     {
         return [
@@ -39,6 +41,7 @@ final class CheckoutForm extends Model
             ]],
             ['comment', 'string'],
             ['saveAddress', 'boolean'],
+            ['promoCode', 'string', 'max' => 50],
         ];
     }
 
@@ -53,6 +56,7 @@ final class CheckoutForm extends Model
             'paymentMethod' => 'To\'lov usuli',
             'comment' => 'Izoh',
             'saveAddress' => 'Manzilni keyingi safar uchun saqlash',
+            'promoCode' => 'Promo kod (ixtiyoriy)',
         ];
     }
 }

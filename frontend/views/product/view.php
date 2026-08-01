@@ -4,11 +4,25 @@ declare(strict_types=1);
 
 /** @var yii\web\View $this */
 /** @var common\models\Product $product */
+/** @var common\models\Review[] $reviews */
+/** @var float|null $averageRating */
+/** @var int $reviewCount */
+/** @var common\models\Review|null $ownReview */
 
 use common\models\ProductVariant;
+use common\models\Review;
 use common\repositories\CompareRepository;
 use common\repositories\WishlistRepository;
 use yii\helpers\Html;
+
+$renderStars = static function (float $rating): string {
+    $html = '';
+    for ($i = 1; $i <= 5; $i++) {
+        $html .= '<i class="bi ' . ($i <= round($rating) ? 'bi-star-fill' : 'bi-star') . '"></i>';
+    }
+
+    return $html;
+};
 
 $this->title = $product->seo_title ?: $product->name;
 $this->params['meta_description'] = $product->seo_description;
@@ -63,6 +77,15 @@ if (!Yii::$app->user->isGuest) {
                 <p class="text-body-secondary"><?= Html::encode($product->brand->name) ?></p>
             <?php endif; ?>
 
+            <?php if ($reviewCount > 0): ?>
+                <a href="#reviews" class="text-decoration-none d-inline-flex align-items-center gap-1 mb-2">
+                    <span class="text-warning"><?= $renderStars((float) $averageRating) ?></span>
+                    <span class="small text-body-secondary">
+                        <?= Html::encode(number_format((float) $averageRating, 1)) ?> (<?= $reviewCount ?> ta sharh)
+                    </span>
+                </a>
+            <?php endif; ?>
+
             <div class="mb-3"><?= $product->description ?></div>
 
             <h5>Variantlar</h5>
@@ -79,7 +102,19 @@ if (!Yii::$app->user->isGuest) {
                                 <?php foreach ($variant->attributeValues as $value): ?>
                                     <span class="badge text-bg-light border me-1"><?= Html::encode($value->value) ?></span>
                                 <?php endforeach; ?>
-                                <div class="fw-bold mt-1"><?= Html::encode($variant->price) ?> so'm</div>
+                                <?php if ($variant->hasActiveSale()): ?>
+                                    <div class="mt-1">
+                                        <span class="text-body-secondary text-decoration-line-through small">
+                                            <?= Html::encode(number_format((float) $variant->price, 0, '.', ' ')) ?> so'm
+                                        </span>
+                                        <span class="fw-bold text-danger ms-1">
+                                            <?= Html::encode(number_format((float) $variant->sale_price, 0, '.', ' ')) ?> so'm
+                                        </span>
+                                        <span class="badge text-bg-danger ms-1">-<?= $variant->getDiscountPercent() ?>%</span>
+                                    </div>
+                                <?php else: ?>
+                                    <div class="fw-bold mt-1"><?= Html::encode(number_format((float) $variant->price, 0, '.', ' ')) ?> so'm</div>
+                                <?php endif; ?>
                                 <div class="small text-body-secondary">
                                     <?= $variant->stock_quantity > 0
                                         ? $variant->stock_quantity . ' dona omborda'
@@ -101,6 +136,74 @@ if (!Yii::$app->user->isGuest) {
                         </div>
                     </div>
                 <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+    </div>
+
+    <div id="reviews" class="row mt-5">
+        <div class="col-lg-8">
+            <h3 class="h5 mb-3">Sharhlar<?= $reviewCount > 0 ? " ({$reviewCount})" : '' ?></h3>
+
+            <?php if ($reviews === []): ?>
+                <p class="text-body-secondary">Hozircha sharhlar yo'q. Birinchi bo'lib fikr bildiring!</p>
+            <?php else: ?>
+                <?php foreach ($reviews as $review): ?>
+                    <div class="card mb-2">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div>
+                                    <span class="text-warning small"><?= $renderStars((float) $review->rating) ?></span>
+                                    <span class="fw-semibold ms-1"><?= Html::encode($review->user->full_name ?? $review->user->phone) ?></span>
+                                    <?php if ($review->isVerifiedPurchase()): ?>
+                                        <span class="badge text-bg-success ms-1">Tasdiqlangan xarid</span>
+                                    <?php endif; ?>
+                                </div>
+                                <span class="small text-body-secondary"><?= Yii::$app->formatter->asDatetime($review->created_at, 'php:d.m.Y') ?></span>
+                            </div>
+                            <p class="mb-0 mt-2"><?= Html::encode($review->comment) ?></p>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+
+        <div class="col-lg-4">
+            <?php if (Yii::$app->user->isGuest): ?>
+                <div class="card">
+                    <div class="card-body">
+                        <p class="small text-body-secondary mb-2">Sharh qoldirish uchun tizimga kiring.</p>
+                        <?= Html::a('Kirish', ['/auth/request-code'], ['class' => 'btn btn-sm btn-outline-primary']) ?>
+                    </div>
+                </div>
+            <?php elseif ($ownReview !== null): ?>
+                <div class="card">
+                    <div class="card-body small text-body-secondary">
+                        Siz bu mahsulotga sharh qoldirgansiz
+                        (<?= Html::encode($ownReview->getStatusLabel()) ?>).
+                    </div>
+                </div>
+            <?php else: ?>
+                <div class="card">
+                    <div class="card-header"><strong>Sharh qoldirish</strong></div>
+                    <div class="card-body">
+                        <?= Html::beginForm(['/review/create'], 'post') ?>
+                        <?= Html::hiddenInput('productId', (string) $product->id) ?>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Baho</label>
+                            <select name="rating" class="form-select" required>
+                                <?php for ($i = 5; $i >= 1; $i--): ?>
+                                    <option value="<?= $i ?>"><?= str_repeat('★', $i) ?> (<?= $i ?>)</option>
+                                <?php endfor; ?>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold">Fikringiz</label>
+                            <textarea name="comment" class="form-control" rows="3" required></textarea>
+                        </div>
+                        <?= Html::submitButton('Yuborish', ['class' => 'btn btn-primary w-100']) ?>
+                        <?= Html::endForm() ?>
+                    </div>
+                </div>
             <?php endif; ?>
         </div>
     </div>

@@ -14,6 +14,7 @@ use yii\bootstrap5\ActiveForm;
 use yii\helpers\ArrayHelper;
 use yii\helpers\Html;
 
+$toLocal = static fn (?int $timestamp): string => $timestamp !== null ? date('Y-m-d\TH:i', $timestamp) : '';
 ?>
 
 <div class="product-variant-form">
@@ -24,7 +25,32 @@ use yii\helpers\Html;
         <div class="col-md-6">
             <?= $form->field($model, 'sku')->textInput(['maxlength' => true]) ?>
             <?= $form->field($model, 'price')->textInput(['type' => 'number', 'step' => '0.01']) ?>
-            <?= $form->field($model, 'stock_quantity')->textInput(['type' => 'number']) ?>
+            <?= $form->field($model, 'sale_price')->textInput(['type' => 'number', 'step' => '0.01'])
+                ->hint('Bo\'sh qoldirilsa chegirma qo\'llanilmaydi.') ?>
+            <div class="row">
+                <div class="col-6">
+                    <label class="form-label small fw-semibold">Chegirma boshlanishi (ixtiyoriy)</label>
+                    <input type="datetime-local" name="ProductVariant[sale_starts_at]" class="form-control" value="<?= $toLocal($model->sale_starts_at) ?>">
+                </div>
+                <div class="col-6">
+                    <label class="form-label small fw-semibold">Chegirma tugashi (ixtiyoriy)</label>
+                    <input type="datetime-local" name="ProductVariant[sale_ends_at]" class="form-control" value="<?= $toLocal($model->sale_ends_at) ?>">
+                </div>
+            </div>
+            <?php if ($model->isNewRecord): ?>
+                <?= $form->field($model, 'stock_quantity')->textInput(['type' => 'number'])
+                    ->hint('Boshlang\'ich ombor qoldig\'i. Keyinchalik faqat Ombor bo\'limidagi Kirim/Chiqim orqali o\'zgartiriladi.') ?>
+            <?php else: ?>
+                <div class="mb-3">
+                    <label class="form-label small fw-semibold">Ombor qoldig'i</label>
+                    <input type="text" class="form-control" value="<?= $model->stock_quantity ?> dona" disabled>
+                    <div class="form-text">
+                        Qoldiqni o'zgartirish uchun
+                        <?= Html::a('Ombor bo\'limi', ['/warehouse/index', 'variantId' => $model->id]) ?>
+                        dan foydalaning.
+                    </div>
+                </div>
+            <?php endif; ?>
             <?= $form->field($model, 'image')->textInput(['maxlength' => true]) ?>
             <?= $form->field($model, 'status')->dropDownList([
                 ProductVariant::STATUS_ACTIVE => 'Faol',

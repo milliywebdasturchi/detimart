@@ -16,7 +16,9 @@ use common\models\ProductVariant;
 use common\models\User;
 use common\repositories\CustomerAddressRepository;
 use common\services\Customer\NotificationService;
+use common\services\Marketing\PromoCodeService;
 use common\services\Service;
+use common\services\Warehouse\StockMovementService;
 use Yii;
 
 /**
@@ -27,6 +29,8 @@ final class CheckoutService extends Service
     public function __construct(
         private readonly CustomerAddressRepository $addressRepository,
         private readonly NotificationService $notificationService,
+        private readonly StockMovementService $stockMovementService,
+        private readonly PromoCodeService $promoCodeService,
         $config = [],
     ) {
         parent::__construct($config);
@@ -43,6 +47,7 @@ final class CheckoutService extends Service
         string $paymentMethod,
         ?string $comment,
         bool $saveAddress,
+        ?string $promoCode = null,
     ): Order {
         $items = $cart->items;
 
@@ -71,6 +76,14 @@ final class CheckoutService extends Service
             $itemsTotal += $item->getLineTotal();
         }
 
+        $promo = null;
+        $discountAmount = 0.0;
+
+        if ($promoCode !== null && trim($promoCode) !== '') {
+            $promo = $this->promoCodeService->validateForOrder($promoCode, $itemsTotal);
+            $discountAmount = $promo->calculateDiscount($itemsTotal);
+        }
+
         $transaction = Yii::$app->db->beginTransaction();
 
         try {
@@ -87,9 +100,11 @@ final class CheckoutService extends Service
             $order->delivery_type = $deliveryType;
             $order->payment_method = $paymentMethod;
             $order->comment = $comment !== '' ? $comment : null;
+            $order->promo_code = $promo?->code;
             $order->items_total = (string) $itemsTotal;
             $order->delivery_fee = '0';
-            $order->total = (string) $itemsTotal;
+            $order->discount_amount = (string) $discountAmount;
+            $order->total = (string) ($itemsTotal - $discountAmount);
 
             if (!$order->save()) {
                 throw new DomainException(implode(' ', $order->getFirstErrors()));
@@ -115,7 +130,7 @@ final class CheckoutService extends Service
                 $orderItem->line_total = (string) $item->getLineTotal();
                 $orderItem->save(false);
 
-                $variant->updateCounters(['stock_quantity' => -$item->quantity]);
+                $this->stockMovementService->recordSale($variant, $item->quantity, $order->id);
             }
 
             $history = new OrderStatusHistory();
@@ -125,6 +140,10 @@ final class CheckoutService extends Service
 
             if ($saveAddress) {
                 $this->saveAddress($user, $fullName, $phone, $region, $addressLine);
+            }
+
+            if ($promo !== null) {
+                $this->promoCodeService->recordUsage($promo, (int) $order->id, (int) $user->id, $discountAmount);
             }
 
             CartItem::deleteAll(['cart_id' => $cart->id]);
@@ -140,7 +159,7 @@ final class CheckoutService extends Service
             (int) $user->id,
             Notification::TYPE_ORDER,
             $order->order_number . ' qabul qilindi',
-            'Buyurtmangiz muvaffaqiyatli qabul qilindi. Jami: ' . number_format($itemsTotal, 0, '.', ' ') . " so'm.",
+            'Buyurtmangiz muvaffaqiyatli qabul qilindi. Jami: ' . number_format((float) $order->total, 0, '.', ' ') . " so'm.",
         );
 
         return $order;

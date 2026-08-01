@@ -37,4 +37,30 @@ final class UserRepository extends Repository
 
         return $user;
     }
+
+    /**
+     * @return User[]
+     */
+    public function findAllPaginated(int $limit, int $offset): array
+    {
+        return User::find()
+            ->orderBy(['id' => SORT_DESC])
+            ->limit($limit)
+            ->offset($offset)
+            ->all();
+    }
+
+    /**
+     * All active customers — the recipients of an admin broadcast notification.
+     *
+     * @return int[]
+     */
+    public function findActiveCustomerIds(): array
+    {
+        return User::find()
+            ->select('{{%user}}.id')
+            ->innerJoin('{{%auth_assignment}}', '{{%auth_assignment}}.user_id = {{%user}}.id')
+            ->where(['{{%auth_assignment}}.item_name' => 'customer', '{{%user}}.status' => User::STATUS_ACTIVE])
+            ->column();
+    }
 }

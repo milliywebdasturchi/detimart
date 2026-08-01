@@ -113,6 +113,7 @@ final class CheckoutController extends Controller
                 $model->paymentMethod,
                 $model->comment,
                 $model->saveAddress,
+                $model->promoCode !== '' ? $model->promoCode : null,
             );
         } catch (DomainException $e) {
             Yii::$app->session->setFlash('error', $e->getMessage());

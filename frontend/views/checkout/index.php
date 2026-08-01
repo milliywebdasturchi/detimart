@@ -93,6 +93,7 @@ $this->registerJs('
                     </div>
 
                     <?= $form->field($model, 'comment')->textarea(['rows' => 2, 'placeholder' => 'Kuryer uchun izoh (ixtiyoriy)']) ?>
+                    <?= $form->field($model, 'promoCode')->textInput(['maxlength' => true, 'placeholder' => 'Bo\'lsa, promo kodni kiriting']) ?>
                     <?= $form->field($model, 'saveAddress')->checkbox() ?>
 
                     <div class="d-grid mt-3">

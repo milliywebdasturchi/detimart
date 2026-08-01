@@ -42,6 +42,16 @@ class User extends ActiveRecord implements IdentityInterface
         return '{{%user}}';
     }
 
+    public static function statusLabel(int $status): string
+    {
+        return match ($status) {
+            self::STATUS_ACTIVE => 'Faol',
+            self::STATUS_INACTIVE => 'Faol emas',
+            self::STATUS_DELETED => 'O\'chirilgan',
+            default => 'Noma\'lum',
+        };
+    }
+
     /**
      * {@inheritdoc}
      */

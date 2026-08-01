@@ -19,9 +19,11 @@ use yii\db\ActiveRecord;
  * @property string $address_line
  * @property string $delivery_type
  * @property string $payment_method
+ * @property string|null $promo_code
  * @property string|null $comment
  * @property string $items_total
  * @property string $delivery_fee
+ * @property string $discount_amount
  * @property string $total
  * @property int $created_at
  * @property int $updated_at
@@ -85,7 +87,8 @@ class Order extends ActiveRecord
                 self::PAYMENT_CLICK, self::PAYMENT_PAYME, self::PAYMENT_PAYNET, self::PAYMENT_CASH,
             ]],
             ['comment', 'string'],
-            [['items_total', 'delivery_fee', 'total'], 'number', 'min' => 0],
+            ['promo_code', 'string', 'max' => 50],
+            [['items_total', 'delivery_fee', 'discount_amount', 'total'], 'number', 'min' => 0],
         ];
     }
 

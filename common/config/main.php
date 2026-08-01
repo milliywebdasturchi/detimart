@@ -5,6 +5,9 @@ declare(strict_types=1);
 $params = require __DIR__ . '/params.php';
 
 return [
+    // The app is Uzbekistan-only: admin-entered dates (banner/blog/sale scheduling) and every
+    // displayed timestamp should read in local time, not the server OS's UTC default.
+    'timeZone' => 'Asia/Tashkent',
     'bootstrap' => [
         \common\bootstrap\MailerBootstrap::class,
         \common\bootstrap\PaymentEventsBootstrap::class,
